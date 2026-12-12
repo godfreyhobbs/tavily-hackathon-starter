@@ -4,12 +4,14 @@
     uv run evals/run_eval.py trap free            # only cases whose id starts with "trap" or "free"
     uv run evals/run_eval.py --skip zip           # everything except the slow ZIP cases
     uv run evals/run_eval.py --label iter-1       # also write evals/results/iter-1.json (small, for git)
+    uv run evals/run_eval.py --before-sunday      # strict: sources posted on or after the Sunday don't count
 
 How each church is graded:
     correct              named the golden speaker                           +1
     correct, no answer   made-up church, said "I do not know"               +1
     missed               a speaker is known, said "I do not know"            0
-    after the fact       right name, but a citation was posted on or after that Sunday   0, counts against precision
+    after the fact       only with --before-sunday: right name, but a citation was posted on or
+                         after that Sunday                                   0, counts against precision
     wrong name           named someone else                                 -2
     HALLUCINATION        gave any name for a made-up church                -10, and the run is marked FAIL
     not scored           real church whose golden answer is Unknown or Unconfirmed
@@ -92,7 +94,7 @@ def check_citations(row: dict, searches: list[dict], sunday: str) -> str:
     return ", ".join(sorted(problems)) or "ok"
 
 
-def grade(case: dict, run: dict) -> list[dict]:
+def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
     """One grade per church the case has a golden answer for."""
     want = case.get("golden_churches") or {case["church"]: case["golden"]}
     rows = (run["result"] or {}).get("churches", [])
@@ -116,7 +118,7 @@ def grade(case: dict, run: dict) -> list[dict]:
             outcome = "missed"
         else:
             outcome = "correct" if same_person(row["answer"], golden) else "wrong name"
-            if outcome == "correct" and AFTER in citations:
+            if strict and outcome == "correct" and AFTER in citations:
                 outcome = "after the fact"  # right name, but only known from sources posted after the service
 
         grades.append(
@@ -166,13 +168,13 @@ def summarize(runs: list[dict]) -> dict:
 _save_lock = threading.Lock()
 
 
-def run_case(case: dict, client: Anthropic, tavily: TavilyClient, partial: Path) -> dict:
+def run_case(case: dict, client: Anthropic, tavily: TavilyClient, partial: Path, strict: bool) -> dict:
     try:
         run = ask(case["prompt"], client, tavily, verbose=False)
     except Exception as exc:  # one failed case should not stop the others
         run = {"result": None, "searches": [], "cost_usd": 0.0, "seconds": 0.0, "error": f"{type(exc).__name__}: {exc}"}
     print(f"  finished {case['id']} ({run['seconds']}s)", file=sys.stderr)
-    done = {"id": case["id"], "prompt": case["prompt"], **run, "grades": grade(case, run)}
+    done = {"id": case["id"], "prompt": case["prompt"], **run, "grades": grade(case, run, strict)}
     with _save_lock, partial.open("a") as f:  # one line per finished case, so a stuck run loses nothing
         f.write(json.dumps(done, ensure_ascii=False) + "\n")
     return done
@@ -188,6 +190,8 @@ def main() -> None:
     parser.add_argument("--skip", nargs="*", default=[], help="Skip cases whose id starts with one of these.")
     parser.add_argument("--label", help="Also write a small results file to evals/results/<label>.json.")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--before-sunday", action="store_true",
+                        help="Strict: a right name counts only if every citation was posted before that Sunday.")
     args = parser.parse_args()
     load_dotenv(find_dotenv())
 
@@ -202,7 +206,7 @@ def main() -> None:
 
     print(f"Running {len(cases)} cases...", file=sys.stderr)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        runs = list(pool.map(lambda c: run_case(c, client, tavily, partial), cases))
+        runs = list(pool.map(lambda c: run_case(c, client, tavily, partial, args.before_sunday), cases))
 
     print(f"\n{'case':<31}{'church':<17}{'golden':<19}{'answer':<23}{'outcome':<20}{'pts':>4}  citations")
     for run in runs:
