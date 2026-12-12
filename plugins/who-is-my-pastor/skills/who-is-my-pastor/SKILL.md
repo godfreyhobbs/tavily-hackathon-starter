@@ -22,16 +22,19 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
    - If they give a location, cover that place and the cities next to it: people drive to church. Make one search
      per city, `churches in <city, state>`, with `search_depth: "advanced"`, `max_results: 20` (for ZIP 92657 that
      is Newport Coast, Newport Beach and Irvine). List the churches the results name, remove duplicates, and keep
-     up to 15, largest and best-known first. If there are more, say so in the `note` field.
+     up to 15. Keep first the churches that several results name or that are described as large; they are the
+     ones most people there attend. If there are more, say so in the `note` field.
 3. **Search each church: two searches, in the same turn.** Set `search_depth: "advanced"` on both. Don't use
    `start_date` or `time_range`: they hide the posts that matter.
    - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
      `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
      print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
      city to the query.
-   - **Social posts.** `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]`. For the coming
-     Sunday, `query`: `<church name> <city> this Sunday pastor speaking`. For a past Sunday, `query`:
-     `<church name> <city> Sunday <Month D> pastor message`.
+   - **Social posts.** `query`: `<church name> <city> this Sunday pastor speaking`, with `include_domains`:
+     `["facebook.com", "instagram.com", "youtube.com"]`. Use this wording for past Sundays too: it finds the
+     church's "this Sunday" and "what a Sunday" posts, which name the speaker.
+
+   When you are checking more than 5 churches, set `max_results: 5` on these searches.
 4. **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
    the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
