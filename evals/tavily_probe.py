@@ -29,8 +29,19 @@ TITLES = {"pastor", "dr", "dr.", "rev", "rev."}
 NOT_KNOWN = {"unknown", "unconfirmed"}
 
 
-def variants(name: str, city: str, sunday: datetime.date, site: str | None) -> dict[str, dict | None]:
+def variants(name: str, city: str, sunday: datetime.date, site: str | None, golden: str = "") -> dict[str, dict | None]:
     day = f"{sunday:%B} {sunday.day}, {sunday.year}"
+    if "--round2" in sys.argv:  # ideas tested after iteration 1
+        short = f"{sunday.month}/{sunday.day}/{sunday:%y}"
+        person = " ".join(w for w in golden.split() if w.lower() not in TITLES)
+        own = SOCIAL + ([site] if site else [])
+        return {
+            "H podcast": dict(query=f"{name} podcast {day}", include_domains=["podcasts.apple.com"]),
+            "I site short date": dict(query=f"{name} sermon {short}", include_domains=[site]) if site else None,
+            "K open podcast": dict(query=f"{name} {city} sermon podcast {day}"),
+            "V name + date": dict(query=f"{person} {name} {sunday:%B} {sunday.day}", include_domains=own),
+            "W name, youtube": dict(query=f"{person} {name} {day}", include_domains=["youtube.com"]),
+        }
     week_before = str(sunday - datetime.timedelta(days=7))
     week_after = str(sunday + datetime.timedelta(days=7))
     own = SOCIAL + ([site] if site else [])
@@ -77,7 +88,7 @@ def speaker_probe(tavily: TavilyClient) -> None:
         name, city = c["church"].rsplit(", ", 1)
         site = next((s for key, s in SITES.items() if key in name.lower()), None)
         sunday = datetime.date.fromisoformat(c["sunday"])
-        for label, params in variants(name, city, sunday, site).items():
+        for label, params in variants(name, city, sunday, site, c["golden"]).items():
             if params:
                 jobs.append((c, label, params))
 

@@ -36,7 +36,11 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
    the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
    pastor's name on a general page.
-5. **Date every citation.** A source's date is one of:
+5. **Follow up once when a name has no date.** If a source names a likely speaker for that Sunday but shows no
+   date, run one more search for that person. `query`: `<person> <church name> <Month D>`, with `include_domains`
+   set to the three social sites plus the church's website. Use the name only if this search returns a dated
+   source that ties the person to that Sunday at this church.
+6. **Date every citation.** A source's date is one of:
    - the `Posted:` time shown with a social post;
    - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");
    - a date the post itself names ("this Sunday 12/6").
