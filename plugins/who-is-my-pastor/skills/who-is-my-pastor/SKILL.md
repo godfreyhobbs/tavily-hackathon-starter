@@ -39,6 +39,10 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
    the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
    pastor's name on a general page.
+   **One campus of a bigger church.** If the church is a satellite campus (its name adds a place to a bigger
+   church's name, like "Example Church Orange County"), a message list for the whole church, or a post from the
+   main campus, doesn't tell you who spoke at this campus. Count only sources that name this campus or come from
+   its own page or account.
 5. **Follow up once when a name has no date.** If a source names a likely speaker for that Sunday but shows no
    date, run one more search for that person. `query`: `<person> <church name> <Month D>`, with `include_domains`
    set to the four social sites plus the church's website. Use the name only if this search returns a dated
