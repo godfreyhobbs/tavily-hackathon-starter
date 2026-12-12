@@ -12,6 +12,20 @@ a church hasn't announced anyone, it says "I do not know".
 - **Terminal version:** `uv run demo.py setup --zip 92657`
 - **Golden set and grader:** [`evals/`](evals/)
 
+## Tavily APIs used
+
+**Every lookup is Tavily Search.** The plugin calls it as `tavily_search` through the Tavily MCP server; `demo.py` and
+the evals call `TavilyClient.search()` from the Python SDK. Extract, Map, Crawl and Research are not used.
+
+| Job | Tavily Search settings |
+|---|---|
+| Find churches near a ZIP | `search_depth: "advanced"`, `max_results: 20` |
+| Check the church's own site for that Sunday | `search_depth: "advanced"`, `max_results: 5`, `include_domains`: the church's site |
+| Find last week's social posts | the same, with `include_domains`: Facebook, Instagram, YouTube, and **`start_date`**: that Sunday minus 7 days |
+| Confirm a name that has no date | the social search again, with the person's name in the query |
+
+**`start_date`** matters most: it brings back the dated copy of a post, and no name is given without a dated source.
+
 Built on the Tavily hackathon starter below.
 
 ---
