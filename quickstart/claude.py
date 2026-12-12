@@ -25,6 +25,8 @@ from rich.markup import escape
 from rich.panel import Panel
 from tavily import TavilyClient
 
+import budget
+
 DEFAULT_MODEL = "claude-sonnet-5-5"  # Fallback: "claude-opus-5-5"
 DEFAULT_QUESTION = "What does PANW do?"
 
@@ -130,6 +132,8 @@ def run_tool(tavily: TavilyClient, name: str, args: dict) -> dict:
 
 def explain(exc: Exception) -> str | None:
     """Turn the common key and credit errors into one plain line. None means: not one we know."""
+    if isinstance(exc, budget.BudgetExceeded):
+        return str(exc)
     if isinstance(exc, anthropic.AuthenticationError):
         return "Claude rejected ANTHROPIC_API_KEY. Copy it again from https://console.anthropic.com/ into .env."
     if isinstance(exc, anthropic.NotFoundError):
@@ -162,10 +166,12 @@ def ask(
 
     started = time.time()
     tool_calls = 0
+    run_cost = 0.0
     answer = ""
 
     for turn in range(max_turns):
         use_tools = with_web and turn < max_turns - 1
+        budget.check()
         response = client.messages.create(
             model=model,
             max_tokens=4096,
@@ -173,6 +179,7 @@ def ask(
             messages=messages,
             **({"tools": TOOLS} if use_tools else {}),
         )
+        run_cost += budget.record(model, response.usage)
         messages.append({"role": "assistant", "content": response.content})
 
         tool_uses = [block for block in response.content if block.type == "tool_use"]
@@ -205,7 +212,10 @@ def ask(
         Panel(
             Markdown(answer or "_No answer returned._"),
             title=f"{title} · {model}",
-            subtitle=f"{tool_calls} tool calls · {elapsed:.1f}s",
+            subtitle=(
+                f"{tool_calls} tool calls · {elapsed:.1f}s · ${run_cost:.4f} "
+                f"(total ${budget.spent():.2f} / ${budget.limit():.0f})"
+            ),
             border_style="green" if with_web else "yellow",
         )
     )

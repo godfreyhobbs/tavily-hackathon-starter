@@ -1,0 +1,16 @@
+{
+  "name": "who-is-my-pastor",
+  "version": "0.1.0",
+  "description": "Who is preaching this Sunday at a set of churches, or at every church in a location. One name per church, each with dated, linked sources found through Tavily search.",
+  "author": {
+    "name": "Who Is My Pastor"
+  },
+  "keywords": [
+    "church",
+    "pastor",
+    "local",
+    "tavily",
+    "search"
+  ],
+  "privacyPolicyUrl": "https://www.tavily.com/privacy"
+}
