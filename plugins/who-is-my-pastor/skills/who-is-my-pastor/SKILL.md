@@ -1,61 +1,93 @@
 ---
 name: who-is-my-pastor
-description: |
-  Use when someone asks who is preaching this Sunday (or on a given Sunday) at a set of churches, or at all churches in a ZIP, neighborhood or city. Answers with one name per church, each backed by dated, linked posts from the church itself, found with Tavily search.
+description: Who is preaching this Sunday at the user's favorite churches and churches near their ZIP code, with a dated source link for every name. Use for "who is my pastor" or "who is preaching this Sunday".
+allowed-tools: mcp__tavily__tavily_search mcp__plugin_who-is-my-pastor_tavily__tavily_search
 ---
 
 # Who is my pastor
 
-For each church, find who is preaching on the target Sunday, using live Tavily search of the church's own posts.
+Tell the user who is preaching this coming Sunday at their churches. Every name comes with a dated link to the
+church's own announcement. When there is no such announcement, the answer is "I do not know". Never guess.
 
 ## Tools
 
-Use only `tavily_search` from the Tavily connector bundled with this plugin (your app may prefix it, e.g.
-`mcp__tavily__tavily_search`). Don't use other web tools. If Tavily isn't connected, tell the user to connect it
-(sign in at app.tavily.com when prompted) and stop. Never answer from memory: speakers change every week.
+Use only `tavily_search` from the Tavily connector: this plugin's or the user's own, they are the same server, and
+your app may prefix the tool name (for example `mcp__tavily__tavily_search`). Don't use other web tools. If Tavily
+isn't connected, tell the user to connect the Tavily connector (sign in with a free Tavily account when prompted)
+and stop. Never answer from memory: speakers change every week.
+
+A failed search is not "no announcement". If a search comes back as an error instead of results (status 401: not
+signed in to Tavily; 432: the Tavily credits are used up; 429: too many requests), say which churches could not be
+checked and why. Don't list them under "No speaker announced yet".
+
+## The user's setup
+
+Find the setup in this order and use the first you find:
+
+1. Churches or a place named in the request itself: answer for those, and skip the rest of this section.
+2. The setup file `${CLAUDE_PLUGIN_DATA}/profile.json`, if you can read files and that is a real path.
+3. A block headed "Who Is My Pastor settings" in this conversation, your memory or your instructions.
+4. Nothing found: use the `setup` skill of this plugin first. If nobody is there to answer, say that setup is
+   needed and that the user can say "set up Who Is My Pastor".
+
+A setup has four parts: `zip`, `favorites`, `exclude` (churches to leave out) and `nearby` (churches found near
+the ZIP).
 
 ## Steps
 
-1. **Target Sunday.** Use the date the user gives; otherwise the coming Sunday (today, if today is Sunday).
-2. **Churches.**
-   - If the user names churches (or you remember "my churches" from earlier), use those.
-   - If they give a location, cover that place and the cities next to it: people drive to church. Make one search
-     per city, `churches in <city, state>`, with `search_depth: "advanced"`, `max_results: 20` (for ZIP 92657 that
-     is Newport Coast, Newport Beach and Irvine). List the churches the results name, remove duplicates, and keep
-     up to 15. Keep first the churches that several results name or that are described as large; they are the
-     ones most people there attend. If there are more, say so in the `note` field.
-3. **Search each church: two searches, in the same turn.** Set `search_depth: "advanced"` on both. Don't use
-   `start_date` or `time_range`: they hide the posts that matter.
+1. **Target Sunday.** The coming Sunday (today, if today is Sunday), unless the user gives another date.
+2. **Churches.** The churches named in the request. If none are named: the saved favorites, then the saved nearby
+   churches. If the request gives only a place, find churches as the `setup` skill does.
+   Always drop every church on the leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel
+   Orange County".
+3. **Search each church: two searches. Run the searches for all churches in the same turn.** Use exactly these
+   settings, with `search_depth: "advanced"` and `max_results: 5`. Small changes return different posts.
    - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
      `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
      print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
      city to the query.
-   - **Social posts.** `query`: `<church name> <city> this Sunday pastor speaking`, with `include_domains`:
-     `["facebook.com", "instagram.com", "youtube.com"]`. Use this wording for past Sundays too: it finds the
-     church's "this Sunday" and "what a Sunday" posts, which name the speaker.
-
-   When you are checking more than 5 churches, set `max_results: 5` on these searches.
+   - **Social posts from the last week.** `query`: `<church name> <city> this Sunday pastor speaking`, with
+     `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]` and `start_date` set to the target
+     Sunday minus 7 days (`YYYY-MM-DD`). The start date is what brings back the dated copy of a post.
 4. **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
    the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
-   pastor's name on a general page.
-5. **Follow up once when a name has no date.** If a source names a likely speaker for that Sunday but shows no
-   date, run one more search for that person. `query`: `<person> <church name> <Month D>`, with `include_domains`
-   set to the three social sites plus the church's website. Use the name only if this search returns a dated
-   source that ties the person to that Sunday at this church.
+   pastor's name on a general page. If nothing in the results belongs to a church with that name in that place,
+   the answer is "I do not know".
+5. **Always follow up names that have no date.** For each church that still has no dated source, list every
+   person the results name as speaking at this church, starting with names from the last week's posts. Run one
+   more search for each of them, up to three people per church. `query`: `<person> <church name> <Month D>`, with
+   `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]`, the same `start_date` and
+   `max_results: 5`. Do this even when you are checking many churches. Use a name only if a dated source ties
+   that person to that Sunday at this church.
 6. **Date every citation.** A source's date is one of:
-   - the `Posted:` time shown with a social post;
+   - the `Posted:` or `Published:` time shown with a social post, or "Video by <account> on <date>";
    - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");
    - a date the post itself names ("this Sunday 12/6").
 
-   A message dated on the target Sunday, or up to two days after it, is that Sunday's message. A post that says
-   "this Sunday" or "next Sunday" means the first Sunday after its posted date.
-   A source with no date can't be cited. If no dated source names the speaker, the answer is `"I do not know"`.
-   Never guess.
+   A post that says "this Sunday" or "next Sunday" means the first Sunday after its posted date. A message dated
+   on the target Sunday, or up to two days after it, is that Sunday's message. A post from more than a week
+   before the target Sunday is not an announcement for it, even if it says "next week".
+   An account's home page (`facebook.com/<name>`, `instagram.com/<name>`) mixes several posts, so never cite it
+   and never take a date from it: it is only a lead for step 5.
+   A source with no date can't be cited. If no dated source names the speaker, the answer is "I do not know".
 
-## Output
+## How to answer
 
-Return only this JSON:
+**In a chat,** keep it short enough to read on a phone. One block per church that has a name, then one line for
+the rest. No other commentary.
+
+```
+Sunday, March 1
+
+**Example Church, Springfield: Jane Doe**
+"This Sunday, Pastor Jane Doe will be sharing the message!"
+Example Church Facebook, posted Feb 26: https://www.facebook.com/examplechurch/posts/123
+
+No speaker announced yet: First Nearby Church, Second Nearby Church.
+```
+
+**When the request asks for JSON,** return only this:
 
 ```json
 {
@@ -74,12 +106,14 @@ Return only this JSON:
 }
 ```
 
-- **answer:** the speaker's name only (first and last). No title, hedging or commentary. `"I do not know"` if no dated
-  source names them.
-- **citations:** every dated source that names the answer for that Sunday. `url` and `date` (`YYYY-MM-DD`) are
-  required. `quote` is copied character for character from the search result and includes the person's name.
-  An `"I do not know"` answer has no citations.
-- **note:** empty, unless churches were left out or the location was unclear.
+Rules for both forms:
+
+- **Name:** the speaker's first and last name only. No title, hedging or commentary. Without a dated source it is
+  `"I do not know"` in JSON, and the church goes on the "No speaker announced yet" line in a chat.
+- **Citations:** every dated source that names the speaker for that Sunday. A URL and a date (`YYYY-MM-DD` in
+  JSON) are required. The quote is copied character for character from the search result and includes the
+  person's name. An "I do not know" answer has no citations.
+- **`note`:** empty, unless churches were left out or the place was unclear.
 
 ## Boundaries
 

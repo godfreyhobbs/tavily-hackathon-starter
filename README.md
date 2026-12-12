@@ -1,3 +1,18 @@
+# Who Is My Pastor (Build Day project)
+
+Ask Claude "who is my pastor?" and get who is preaching this Sunday at your favorite churches and at churches near
+your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search; when
+a church hasn't announced anyone, it says "I do not know".
+
+- **Plugin for Claude Duet, claude.ai and Claude Code:** [`plugins/who-is-my-pastor/`](plugins/who-is-my-pastor/README.md)
+- **Demo script and setup:** [`DEMO.md`](DEMO.md)
+- **Terminal version:** `uv run demo.py setup --zip 92657`
+- **Golden set and grader:** [`evals/`](evals/)
+
+Built on the Tavily hackathon starter below.
+
+---
+
 # Tavily Agent Starter
 
 A minimal starter repo for building AI agents with live web access via [Tavily](https://tavily.com).
