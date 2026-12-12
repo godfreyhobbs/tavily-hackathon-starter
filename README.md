@@ -4,6 +4,9 @@ Ask Claude "who is my pastor?" and get who is preaching this Sunday at your favo
 your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search; when
 a church hasn't announced anyone, it says "I do not know".
 
+**Claude Duet**
+![claude-duet.png](assets/claude-duet.png)
+
 - **Plugin for Claude Duet, claude.ai and Claude Code:** [`plugins/who-is-my-pastor/`](plugins/who-is-my-pastor/README.md)
 - **Demo script and setup:** [`DEMO.md`](DEMO.md)
 - **Terminal version:** `uv run demo.py setup --zip 92657`
