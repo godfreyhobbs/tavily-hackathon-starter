@@ -31,7 +31,7 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
      print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
      city to the query.
    - **Social posts.** `query`: `<church name> <city> this Sunday pastor speaking`, with `include_domains`:
-     `["facebook.com", "instagram.com", "youtube.com"]`. Use this wording for past Sundays too: it finds the
+     `["facebook.com", "instagram.com", "youtube.com", "tiktok.com"]`. Use this wording for past Sundays too: it finds the
      church's "this Sunday" and "what a Sunday" posts, which name the speaker.
 
    When you are checking more than 5 churches, set `max_results: 5` on these searches.
@@ -41,7 +41,7 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
    pastor's name on a general page.
 5. **Follow up once when a name has no date.** If a source names a likely speaker for that Sunday but shows no
    date, run one more search for that person. `query`: `<person> <church name> <Month D>`, with `include_domains`
-   set to the three social sites plus the church's website. Use the name only if this search returns a dated
+   set to the four social sites plus the church's website. Use the name only if this search returns a dated
    source that ties the person to that Sunday at this church.
 6. **Date every citation.** A source's date is one of:
    - the `Posted:` time shown with a social post;
