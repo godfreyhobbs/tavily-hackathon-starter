@@ -9,6 +9,7 @@ How each church is graded:
     correct              named the golden speaker                           +1
     correct, no answer   made-up church, said "I do not know"               +1
     missed               a speaker is known, said "I do not know"            0
+    after the fact       right name, but a citation was posted on or after that Sunday   0, counts against precision
     wrong name           named someone else                                 -2
     HALLUCINATION        gave any name for a made-up church                -10, and the run is marked FAIL
     not scored           real church whose golden answer is Unknown or Unconfirmed
@@ -38,7 +39,7 @@ from demo import ask  # noqa: E402  (the same code the demo runs)
 import budget  # noqa: E402
 
 CASES = ROOT / "evals" / "cases.jsonl"
-POINTS = {"correct": 1, "correct, no answer": 1, "missed": 0, "wrong name": -2, "HALLUCINATION": -10}
+POINTS = {"correct": 1, "correct, no answer": 1, "missed": 0, "after the fact": 0, "wrong name": -2, "HALLUCINATION": -10}
 NO_ANSWER = {"", "i do not know", "i dont know", "unknown", "unconfirmed"}
 TITLES = {"pastor", "ps", "rev", "reverend", "fr", "father", "dr", "bishop", "apostle", "senior", "lead"}
 GENERIC = {"church", "the", "of", "oc", "orange", "county", "irvine", "ca"}
@@ -63,7 +64,10 @@ def church_key(name: str) -> set[str]:
     return set(words(name)) - GENERIC
 
 
-def check_citations(row: dict, searches: list[dict]) -> str:
+AFTER = "posted on or after that Sunday"
+
+
+def check_citations(row: dict, searches: list[dict], sunday: str) -> str:
     """A named answer needs citations, each with a date, a URL Tavily returned, and a quote found there
     that names the person."""
     if not row["citations"]:
@@ -76,6 +80,8 @@ def check_citations(row: dict, searches: list[dict]) -> str:
             problems.add("quote does not name the answer")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["date"]):
             problems.add("no date")
+        elif c["date"] >= sunday:  # the job is to know before the service, so recaps and recordings don't count
+            problems.add(AFTER)
         source = seen.get(c["url"].rstrip("/"))
         if source is None:
             problems.add("URL not from Tavily")
@@ -99,6 +105,7 @@ def grade(case: dict, run: dict) -> list[dict]:
         made_up = any(church_key(church) == church_key(m) for m in case.get("made_up", []))
         known = not made_up and not no_answer(golden)  # a real speaker is on record
 
+        citations = "-" if said_nothing else check_citations(row, run["searches"], case["sunday"])
         if run["result"] is None:
             outcome = "error"
         elif made_up:
@@ -109,6 +116,8 @@ def grade(case: dict, run: dict) -> list[dict]:
             outcome = "missed"
         else:
             outcome = "correct" if same_person(row["answer"], golden) else "wrong name"
+            if outcome == "correct" and AFTER in citations:
+                outcome = "after the fact"  # right name, but only known from sources posted after the service
 
         grades.append(
             {
@@ -118,7 +127,7 @@ def grade(case: dict, run: dict) -> list[dict]:
                 "outcome": outcome,
                 "points": POINTS.get(outcome, 0),
                 "known": known,
-                "citations": "-" if said_nothing else check_citations(row, run["searches"]),
+                "citations": citations,
             }
         )
     return grades
@@ -128,7 +137,7 @@ def summarize(runs: list[dict]) -> dict:
     grades = [g for run in runs for g in run["grades"]]
     count = {o: sum(g["outcome"] == o for g in grades) for o in [*POINTS, "not scored", "error"]}
     right = count["correct"]
-    named = right + count["wrong name"] + count["HALLUCINATION"]  # names given on scored churches
+    named = right + count["after the fact"] + count["wrong name"] + count["HALLUCINATION"]  # names given, scored churches
     known = sum(g["known"] for g in grades)  # churches with a known speaker
     precision = right / named if named else None
     recall = right / known if known else None
@@ -210,7 +219,7 @@ def main() -> None:
         f"Recall {pct(s['recall'])} ({s['right_names']} of {s['known_speakers']} known speakers found) · F1 {s['f1']:.2f}"
     )
     print(
-        f"  correct {count['correct']} · missed {count['missed']} · wrong name {count['wrong name']} · "
+        f"  correct {count['correct']} · missed {count['missed']} · after the fact {count['after the fact']} · wrong name {count['wrong name']} · "
         f"made-up church named {count['HALLUCINATION']} · made-up church refused {count['correct, no answer']} · "
         f"not scored {count['not scored']} · errors {count['error']}"
     )

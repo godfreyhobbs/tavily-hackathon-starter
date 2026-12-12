@@ -32,10 +32,16 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
      city to the query.
    - **Social posts.** `query`: `<church name> <city> this Sunday pastor speaking`, with `include_domains`:
      `["facebook.com", "instagram.com", "youtube.com", "tiktok.com"]`. Use this wording for past Sundays too: it finds the
-     church's "this Sunday" and "what a Sunday" posts, which name the speaker.
+     church's "this Sunday" announcements, which name the speaker.
 
    When you are checking more than 5 churches, set `max_results: 5` on these searches.
-4. **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
+4. **Only what was posted before that Sunday counts.** The job is to know the speaker before the service. Use
+   announcements posted before the target Sunday: "this Sunday", "next Sunday", "join us on <date>". Never use
+   anything posted on or after that Sunday: sermon recordings, message archives, podcast episodes, or recaps
+   ("what a Sunday"). This holds when the Sunday is already in the past: answer as you would have on the Saturday
+   before it.
+
+   **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
    the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
    pastor's name on a general page.
@@ -45,17 +51,13 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
    its own page or account.
 5. **Follow up once when a name has no date.** If a source names a likely speaker for that Sunday but shows no
    date, run one more search for that person. `query`: `<person> <church name> <Month D>`, with `include_domains`
-   set to the four social sites plus the church's website. Use the name only if this search returns a dated
-   source that ties the person to that Sunday at this church.
-6. **Date every citation.** A source's date is one of:
-   - the `Posted:` time shown with a social post;
-   - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");
-   - a date the post itself names ("this Sunday 12/6").
-
-   A message dated on the target Sunday, or up to two days after it, is that Sunday's message. A post that says
-   "this Sunday" or "next Sunday" means the first Sunday after its posted date.
-   A source with no date can't be cited. If no dated source names the speaker, the answer is `"I do not know"`.
-   Never guess.
+   set to the four social sites plus the church's website. Use the name only if this search returns a source
+   posted before that Sunday that ties the person to that Sunday at this church.
+6. **Date every citation.** The date is when the source was posted: the `Posted:` time shown with a social post, or
+   a posting date printed on the page. It must be earlier than the target Sunday.
+   A post that says "this Sunday" or "next Sunday" means the first Sunday after its posted date.
+   A source with no posting date can't be cited. If no source posted before that Sunday names the speaker, the
+   answer is `"I do not know"`. Never guess.
 
 ## Output
 
@@ -80,8 +82,8 @@ Return only this JSON:
 
 - **answer:** the speaker's name only (first and last). No title, hedging or commentary. `"I do not know"` if no dated
   source names them.
-- **citations:** every dated source that names the answer for that Sunday. `url` and `date` (`YYYY-MM-DD`) are
-  required. `quote` is copied character for character from the search result and includes the person's name.
+- **citations:** every source posted before that Sunday that names the answer for it. `url` and `date`
+  (`YYYY-MM-DD`, the posting date) are required. `quote` is copied character for character from the search result and includes the person's name.
   An `"I do not know"` answer has no citations.
 - **note:** empty, unless churches were left out or the location was unclear.
 
