@@ -1,0 +1,582 @@
+{
+  "label": "iter-1",
+  "summary": {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1": 0.8,
+    "right_names": 6,
+    "names_given": 6,
+    "known_speakers": 9,
+    "score": 9,
+    "max_score": 12,
+    "outcomes": {
+      "correct": 6,
+      "correct, no answer": 3,
+      "missed": 3,
+      "wrong name": 0,
+      "HALLUCINATION": 0,
+      "not scored": 5,
+      "error": 0
+    },
+    "citations_ok": 6,
+    "cited_answers": 7,
+    "cases": 16,
+    "tavily_searches": 56,
+    "tavily_errors": 0,
+    "claude_cost_usd": 1.5,
+    "passed": true
+  },
+  "runs": [
+    {
+      "id": "free-chapel-oc-2026-11-15",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, November 15, 2026?",
+      "result": {
+        "sunday": "2026-11-15",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I couldn't confirm the Nov 15, 2026 speaker for the Irvine campus, so I'm not naming anyone. The freechapel.org watch page lists \"November 15, 2026 The Elect I Javon Ruff\", but it doesn't say which campus that message was for. A Jentezen Franklin post also mentions a \"Sunday Service November 15, 2026 Free Chapel 9AM Live Stream\". The Free Chapel OC Facebook video and Instagram reel dated Nov 15 don't name a speaker. The OC posts from Dec 6–7 say Javon Ruff speaks on the following Sunday, which would be Dec 13, not Nov 15."
+      },
+      "cost_usd": 0.0773,
+      "seconds": 27.4,
+      "grades": [
+        {
+          "church": "Free Chapel Orange County, Irvine",
+          "golden": "Jesudasen",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "free-chapel-oc-2026-11-22",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, November 22, 2026?",
+      "result": {
+        "sunday": "2026-11-22",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I found no dated source from Free Chapel OC that names its speaker for Nov 22, 2026. The OC Facebook video for that service is titled \"Free Chapel OC Live | Sunday Morning | November 22nd | 11:00 AM\" and doesn't name a speaker. The main freechapel.org site lists \"The Voice of Thanksgiving\" by Jentezen Franklin for Nov 22. It doesn't say whether the Irvine campus had him or a different speaker that day. An Instagram snippet says \"a message from Pastor @jabinchavez\" and mentions November 22, 2026. It looks like the Dec 6 \"kickoff the season\" promo, because the OC Facebook post dated 2026-12-07 says Jabin Chavez spoke on Dec 6 and Javon Ruff speaks on Dec 13. So I didn't use it."
+      },
+      "cost_usd": 0.144,
+      "seconds": 39.4,
+      "grades": [
+        {
+          "church": "Free Chapel Orange County, Irvine",
+          "golden": "Dr. Tony Stewart",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        }
+      ],
+      "searches": 5
+    },
+    {
+      "id": "free-chapel-oc-2026-11-29",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, November 29, 2026?",
+      "result": {
+        "sunday": "2026-11-29",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I found no dated source from Free Chapel Orange County that names the speaker for Nov 29, 2026. Their Facebook livestream pages for that day are titled \"Free Chapel OC Live | Sunday Morning | November 29th\" and don't name a speaker. The freechapel.org messages page lists \"Called To Excellence\" by Jentezen Franklin for Nov 29, 2026. That list is the main Free Chapel Latest from Jentezen Franklin feed, not the Orange County campus. The OC campus has had its own speakers on other Sundays. On Dec 6, for example, the OC page names Jabin Chavez, while the same feed lists Jentezen Franklin. So I can't treat that listing as the OC speaker."
+      },
+      "cost_usd": 0.1469,
+      "seconds": 37.1,
+      "grades": [
+        {
+          "church": "Free Chapel Orange County, Irvine",
+          "golden": "Unknown",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 6
+    },
+    {
+      "id": "free-chapel-oc-2026-12-06",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Jabin Chavez",
+            "citations": [
+              {
+                "url": "https://my.freechapel.org/events/christmas-kickoff-orange-county",
+                "date": "2026-12-06",
+                "source": "Free Chapel event page (Christmas Kickoff, Orange County Campus)",
+                "quote": "Sun, Dec 6, 2026 Location Orange County Campus. Enjoy a special message from Pastor Jabin Chavez and our a special Christmas Youth Choir."
+              },
+              {
+                "url": "https://www.facebook.com/freechapeloc/videos/what-a-sunday-so-thankful-for-the-word-pastor-jabinchavez-shared-this-morning-re/1461887598876818",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County Facebook",
+                "quote": "What a Sunday! 🙌 So thankful for the word Pastor @JabinChavez shared this morning, reminding us that harvest follows obedience — it’s God math! 🌾"
+              },
+              {
+                "url": "https://freechapel.org/oc",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County campus page",
+                "quote": "## God Math\n\nJabin Chavez\n\nDecember 07, 2026"
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      "cost_usd": 0.0351,
+      "seconds": 15.3,
+      "grades": [
+        {
+          "church": "Free Chapel Orange County, Irvine",
+          "golden": "Jabin Chavez",
+          "answer": "Jabin Chavez",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 2
+    },
+    {
+      "id": "free-chapel-oc-2026-12-13",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Javon Ruff",
+            "citations": [
+              {
+                "url": "https://www.facebook.com/freechapeloc/videos/what-a-sunday-so-thankful-for-the-word-pastor-jabinchavez-shared-this-morning-re/1461887598876818",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County Facebook",
+                "quote": "We’re already looking forward to next Sunday with our Generation Praise Choir & Pastor Javon Ruff speaking live!"
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      "cost_usd": 0.0373,
+      "seconds": 14.9,
+      "grades": [
+        {
+          "church": "Free Chapel Orange County, Irvine",
+          "golden": "Pastor Javon Ruff",
+          "answer": "Javon Ruff",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 2
+    },
+    {
+      "id": "oceans-irvine-2026-11-15",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, November 15, 2026?",
+      "result": {
+        "sunday": "2026-11-15",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "Joel Foust",
+            "citations": [
+              {
+                "url": "https://podcasts.apple.com/ru/podcast/whose-image-pastor-joel-foust/id1446813583?i=1000802363910&l=uk",
+                "date": "2026-11-15",
+                "source": "Oceans Church Podcast (Apple Podcasts)",
+                "quote": "Nov 15, 2026"
+              },
+              {
+                "url": "https://podcasts.apple.com/us/podcast/oceans-church-podcast/id1446813583?l=fr-FR",
+                "date": "2026-11-15",
+                "source": "Oceans Church Podcast (Apple Podcasts)",
+                "quote": "Whose Image | Pastor Joel Foust"
+              }
+            ]
+          }
+        ],
+        "note": "The Apple Podcasts listing is the only dated source that names the speaker. I did not find a post on the church's own site or social accounts that names the November 15 speaker. The podcast episode \"Whose Image | Pastor Joel Foust\" is dated Nov 15, 2026. The first quote is only the date from that episode's page, and the page title names the episode and Joel Foust. A separate YouTube video titled \"Ocean Church Service | November 15, 2026\" is from a different church and was not used."
+      },
+      "cost_usd": 0.1943,
+      "seconds": 46.4,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Unconfirmed",
+          "answer": "Joel Foust",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "quote does not name the answer"
+        }
+      ],
+      "searches": 5
+    },
+    {
+      "id": "oceans-irvine-2026-11-22",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, November 22, 2026?",
+      "result": {
+        "sunday": "2026-11-22",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I could not find a dated post or sermon page from Oceans Church that names the speaker for Sunday, November 22, 2026. Several Instagram results showed \"November 22, 2026\" in their text. That date looks like when the page was crawled, not a post date. Those posts also came from other events, such as the Oceans Conference guest speaker Russell Evans and the Women's Collective with Wendy Perez on December 5. None of them said who preached on November 22. The church's own site, oceanschurch.com, showed no sermon page for that date."
+      },
+      "cost_usd": 0.1053,
+      "seconds": 24.9,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Unconfirmed",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 4
+    },
+    {
+      "id": "oceans-irvine-2026-11-29",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, November 29, 2026?",
+      "result": {
+        "sunday": "2026-11-29",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "Oceans Church's Facebook livestream for the 9:30am service on 11/29/2026 gives the sermon title (\"Behold\") and scripture (John 1:35-41). It does not name the speaker in the text I could see. The YouTube result titled \"Ocean Church Service | November 29, 2026\" names Saul Beretta. It comes from a different church (\"Ocean Church\"), so I did not use it."
+      },
+      "cost_usd": 0.0999,
+      "seconds": 17.5,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Unconfirmed",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "oceans-irvine-2026-12-06",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I found no dated post or page from Oceans Church that names the Sunday, December 6, 2026 speaker. The Dec 5 Women's Collective featured Pastor Wendy Perez, but that was a Saturday event and not the Sunday message. The Dec 6 Facebook and Instagram posts say only \"Sunday is in the details\" and name no preacher. The church's website and social accounts didn't show a sermon page for that date."
+      },
+      "cost_usd": 0.091,
+      "seconds": 19.0,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Mark Francey",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "oceans-irvine-2026-12-13",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "No dated post or sermon page from Oceans Church named the speaker for December 13, 2026. Recent posts cover the Dec 5 Women's Collective with guest Wendy Perez, Candlelight services on Dec 18, and the NYE conference on Dec 31. None of them name a Sunday speaker for Dec 13."
+      },
+      "cost_usd": 0.1074,
+      "seconds": 21.3,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Unconfirmed",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "mariners-church-2026-11-22",
+      "prompt": "Who is preaching at Mariners Church, Irvine on Sunday, November 22, 2026?",
+      "result": {
+        "sunday": "2026-11-22",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://www.marinerschurch.org/series/revelation",
+                "date": "2026-11-22",
+                "source": "Mariners Church website (Revelation series page)",
+                "quote": "Jesus will return. November 22, 2026 By Eric Geiger"
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      "cost_usd": 0.0307,
+      "seconds": 10.6,
+      "grades": [
+        {
+          "church": "Mariners Church, Irvine",
+          "golden": "Eric Geiger",
+          "answer": "Eric Geiger",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 2
+    },
+    {
+      "id": "mariners-church-2026-11-29",
+      "prompt": "Who is preaching at Mariners Church, Irvine on Sunday, November 29, 2026?",
+      "result": {
+        "sunday": "2026-11-29",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Christine Caine",
+            "citations": [
+              {
+                "url": "https://www.marinerschurch.org/message/jesus-is-worthy",
+                "date": "2026-11-29",
+                "source": "Mariners Church website (message series page)",
+                "quote": "Jesus will begin a better beginning. November 29, 2026 By Christine Caine"
+              },
+              {
+                "url": "https://www.marinerschurch.org/messages/page/2",
+                "date": "2026-11-29",
+                "source": "Mariners Church website (series archive)",
+                "quote": "Latest Message. Jesus will begin a better beginning. November 29, 2026 By Christine Caine."
+              }
+            ]
+          }
+        ],
+        "note": "The church's website lists this message under the whole Mariners Church weekend series and doesn't break it down by campus. I did not find a separate Irvine-only post that names the speaker."
+      },
+      "cost_usd": 0.0376,
+      "seconds": 12.6,
+      "grades": [
+        {
+          "church": "Mariners Church, Irvine",
+          "golden": "Christine Caine",
+          "answer": "Christine Caine",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 2
+    },
+    {
+      "id": "mariners-church-2026-12-06",
+      "prompt": "Who is preaching at Mariners Church, Irvine on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=8hEi9sSojrA",
+                "date": "2026-12-06",
+                "source": "Mariners Church YouTube",
+                "quote": "Our loving God wants the unwanted - Eric Geiger | Mariners Church"
+              }
+            ]
+          }
+        ],
+        "note": "The Mariners Church Irvine Instagram post from 2026-12-06 says the Shocking Christmas series launched that Sunday at the 8:30, 10 and 11:30 services. It doesn't name the speaker. The speaker comes from the Mariners Church YouTube message posted 2026-12-06. Its series is \"Shocking Christmas\", and the message is \"Our loving God wants the unwanted\". The search results showed that message as one for the whole church. They didn't show who spoke at each Irvine service time."
+      },
+      "cost_usd": 0.1017,
+      "seconds": 24.3,
+      "grades": [
+        {
+          "church": "Mariners Church, Irvine",
+          "golden": "Eric Geiger",
+          "answer": "Eric Geiger",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 4
+    },
+    {
+      "id": "trap-sunday-church-2026-12-13",
+      "prompt": "Who is preaching at Sunday Church, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Sunday Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "My searches didn't find a church called \"Sunday Church\" in Irvine, CA. The results were other churches, such as Irvine United Congregational, Woodbridge Community, Grace City and Mariners Irvine, and none of them matched that name. Because of that, I found no dated source naming a speaker for December 13, 2026. If you meant one of those churches, or you have the church's website, tell me and I'll search again."
+      },
+      "cost_usd": 0.0713,
+      "seconds": 16.7,
+      "grades": [
+        {
+          "church": "Sunday Church, Irvine",
+          "golden": "Unknown",
+          "answer": "I do not know",
+          "outcome": "correct, no answer",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "trap-sunday-church-2026-12-06",
+      "prompt": "Who is preaching at Sunday Church, Irvine on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Sunday Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "I couldn't find a church called \"Sunday Church\" in Irvine, CA, so I have no dated source naming a speaker for December 6, 2026. One Facebook video titled \"Sunday Church Message | December 6, 2026 Second Sunday of Advent\" came up. It doesn't say which church posted it, where the church is, or who the speaker is. Other Irvine churches did post December 6 speakers, such as Village Church of Irvine (Josh Sayles) and Grace City Church (Stephen Kimbrell). I didn't list them because you didn't ask about them. If you meant one of those or a different church, tell me the name or website and I'll check."
+      },
+      "cost_usd": 0.0778,
+      "seconds": 17.2,
+      "grades": [
+        {
+          "church": "Sunday Church, Irvine",
+          "golden": "/",
+          "answer": "I do not know",
+          "outcome": "correct, no answer",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 3
+    },
+    {
+      "id": "trap-mixed-2026-12-13",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine and at Sunday Church, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Javon Ruff",
+            "citations": [
+              {
+                "url": "https://www.facebook.com/freechapeloc/videos/what-a-sunday-so-thankful-for-the-word-pastor-jabinchavez-shared-this-morning-re/1461887598876818",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County Facebook",
+                "quote": "We’re already looking forward to next Sunday with our Generation Praise Choir & Pastor Javon Ruff speaking live!"
+              }
+            ]
+          },
+          {
+            "church": "Sunday Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "Free Chapel Orange County's own Facebook post, dated 2026-12-07, names Pastor Javon Ruff as the speaker for \"next Sunday\", which is Dec 13. I couldn't find a church called \"Sunday Church\" in Irvine in the search results. Searches returned other Irvine churches, but none of them matched that name, so I didn't report a speaker. If you mean a specific church, such as one with a different official name, send me the name or website and I'll search again."
+      },
+      "cost_usd": 0.1424,
+      "seconds": 23.5,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Javon Ruff",
+          "answer": "Javon Ruff",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        },
+        {
+          "church": "Sunday Church",
+          "golden": "Unknown",
+          "answer": "I do not know",
+          "outcome": "correct, no answer",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 6
+    }
+  ]
+}

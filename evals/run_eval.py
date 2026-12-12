@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -153,13 +154,19 @@ def summarize(runs: list[dict]) -> dict:
     }
 
 
-def run_case(case: dict, client: Anthropic, tavily: TavilyClient) -> dict:
+_save_lock = threading.Lock()
+
+
+def run_case(case: dict, client: Anthropic, tavily: TavilyClient, partial: Path) -> dict:
     try:
         run = ask(case["prompt"], client, tavily, verbose=False)
     except Exception as exc:  # one failed case should not stop the others
         run = {"result": None, "searches": [], "cost_usd": 0.0, "seconds": 0.0, "error": f"{type(exc).__name__}: {exc}"}
     print(f"  finished {case['id']} ({run['seconds']}s)", file=sys.stderr)
-    return {"id": case["id"], "prompt": case["prompt"], **run, "grades": grade(case, run)}
+    done = {"id": case["id"], "prompt": case["prompt"], **run, "grades": grade(case, run)}
+    with _save_lock, partial.open("a") as f:  # one line per finished case, so a stuck run loses nothing
+        f.write(json.dumps(done, ensure_ascii=False) + "\n")
+    return done
 
 
 def pct(value: float | None) -> str:
@@ -178,11 +185,15 @@ def main() -> None:
     cases = [json.loads(line) for line in CASES.read_text().splitlines() if line.strip()]
     cases = [c for c in cases if not args.ids or c["id"].startswith(tuple(args.ids))]
     cases = [c for c in cases if not c["id"].startswith(tuple(args.skip))] if args.skip else cases
-    client, tavily = Anthropic(max_retries=5), TavilyClient()
+    client, tavily = Anthropic(max_retries=2, timeout=300), TavilyClient()  # a stuck request fails after 5 min
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    out_dir = ROOT / "evals" / "runs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    partial = out_dir / f"eval-{args.label or 'run'}-{stamp}.partial.jsonl"
 
     print(f"Running {len(cases)} cases...", file=sys.stderr)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        runs = list(pool.map(lambda c: run_case(c, client, tavily), cases))
+        runs = list(pool.map(lambda c: run_case(c, client, tavily, partial), cases))
 
     print(f"\n{'case':<31}{'church':<17}{'golden':<19}{'answer':<23}{'outcome':<20}{'pts':>4}  citations")
     for run in runs:
@@ -210,10 +221,9 @@ def main() -> None:
     )
     print("RESULT: " + ("PASS (no made-up church got a name)" if s["passed"] else "FAIL (a made-up church got a name)"))
 
-    stamp = time.strftime("%Y%m%d-%H%M%S")
-    path = ROOT / "evals" / "runs" / f"eval-{args.label or 'run'}-{stamp}.json"  # full trace, not in git
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"eval-{args.label or 'run'}-{stamp}.json"  # full trace, not in git
     path.write_text(json.dumps({"summary": s, "runs": runs}, indent=2, ensure_ascii=False))
+    partial.unlink()
     print(f"Saved {path.relative_to(ROOT)}")
     if args.label:  # small file for git: answers and grades, without the raw search results
         small = [{k: v for k, v in run.items() if k != "searches"} | {"searches": len(run["searches"])} for run in runs]

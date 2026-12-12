@@ -23,17 +23,28 @@ Use only `tavily_search` from the Tavily connector bundled with this plugin (you
      per city, `churches in <city, state>`, with `search_depth: "advanced"`, `max_results: 20` (for ZIP 92657 that
      is Newport Coast, Newport Beach and Irvine). List the churches the results name, remove duplicates, and keep
      up to 15, largest and best-known first. If there are more, say so in the `note` field.
-3. **Search each church.** Make one search per church:
-   - `query`: `<church name> <city> this Sunday pastor speaking`
-   - `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]` plus the church's own website domain, if
-     known.
-   - `start_date`: the target Sunday minus 7 days. Set `search_depth` to `"advanced"` and `chunks_per_source` to `3`.
-   If that finds nothing usable, run one more search without `start_date`, with `time_range: "week"`.
-4. **Pick the speaker.** Use posts from the church's own account or site that name the speaker for *that* Sunday
-   ("this Sunday" or "next Sunday", posted in the days before it). Last week's speaker is not this week's. A post
-   about a different church, or someone with the same name elsewhere, doesn't count.
-5. **Every citation needs a URL and a date.** Use the date the source shows (post date, or the Sunday it announces).
-   A source with no date can't be cited. If no dated source names the speaker, the answer is `"I do not know"`. Never guess.
+3. **Search each church: two searches, in the same turn.** Set `search_depth: "advanced"` on both. Don't use
+   `start_date` or `time_range`: they hide the posts that matter.
+   - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
+     `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
+     print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
+     city to the query.
+   - **Social posts.** `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]`. For the coming
+     Sunday, `query`: `<church name> <city> this Sunday pastor speaking`. For a past Sunday, `query`:
+     `<church name> <city> Sunday <Month D> pastor message`.
+4. **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
+   on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
+   the same name somewhere else, the host of another event (women's night, youth, conference), or the senior
+   pastor's name on a general page.
+5. **Date every citation.** A source's date is one of:
+   - the `Posted:` time shown with a social post;
+   - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");
+   - a date the post itself names ("this Sunday 12/6").
+
+   A message dated on the target Sunday, or up to two days after it, is that Sunday's message. A post that says
+   "this Sunday" or "next Sunday" means the first Sunday after its posted date.
+   A source with no date can't be cited. If no dated source names the speaker, the answer is `"I do not know"`.
+   Never guess.
 
 ## Output
 
@@ -59,7 +70,8 @@ Return only this JSON:
 - **answer:** the speaker's name only (first and last). No title, hedging or commentary. `"I do not know"` if no dated
   source names them.
 - **citations:** every dated source that names the answer for that Sunday. `url` and `date` (`YYYY-MM-DD`) are
-  required. `quote` is the exact text that names the person. An `"I do not know"` answer has no citations.
+  required. `quote` is copied character for character from the search result and includes the person's name.
+  An `"I do not know"` answer has no citations.
 - **note:** empty, unless churches were left out or the location was unclear.
 
 ## Boundaries
