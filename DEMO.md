@@ -10,7 +10,7 @@ dated link to the church's own announcement. Claude does the reasoning, Tavily d
    `curl -s https://api.tavily.com/usage -H "Authorization: Bearer $TAVILY_API_KEY"`
 2. **Build the Duet plugin:** `uv run scripts/build_duet_plugin.py --with-key` → `dist/who-is-my-pastor-with-key.zip`.
    Rebuild whenever the key changes. Don't share the zip: the key is inside.
-3. **Install it:** claude.ai > Customize > Plugins > Add > Upload plugin. On the plugin's page open Connectors and
+3. **Install it:** claude.ai > Plugins (https://claude.ai/plugins) > Add > Upload plugin. On the plugin's page open Connectors and
    connect Tavily. In Settings > Capabilities, turn on "Code execution and file creation". On the Tavily
    connector, set `tavily_search` to "Always allow" so the run isn't interrupted.
 4. **Rehearse once** a few minutes before going on: run the whole script below. Repeated searches come back

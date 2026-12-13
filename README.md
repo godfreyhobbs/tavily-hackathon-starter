@@ -12,6 +12,25 @@ a church hasn't announced anyone, it says "I do not know".
 - **Terminal version:** `uv run demo.py setup --zip 92657`
 - **Golden set and grader:** [`evals/`](evals/)
 
+## Try it
+
+**Plugin name:** `who-is-my-pastor`
+
+In Claude Duet or claude.ai, with the plugin installed and Tavily connected, set it up once:
+
+```
+Set up Who Is My Pastor. ZIP 92657, favorites Oceans Church and Free Chapel, nothing to leave out.
+```
+
+Then ask any time:
+
+```
+Who is my pastor?
+```
+
+In Claude Code, the setup command is `/who-is-my-pastor:setup`. Install steps for each app are in the
+[plugin README](plugins/who-is-my-pastor/README.md).
+
 ## Tavily APIs used
 
 **Every lookup is Tavily Search.** The plugin calls it as `tavily_search` through the Tavily MCP server; `demo.py` and
