@@ -9,3 +9,4 @@ __pycache__/
 evals/runs/
 .claude_spend.tmp
 dist/
+.idea/
