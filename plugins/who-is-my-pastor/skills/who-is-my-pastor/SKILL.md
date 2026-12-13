@@ -24,7 +24,8 @@ checked and why. Don't list them under "No speaker announced yet".
 
 Find the setup in this order and use the first you find:
 
-1. Churches or a place named in the request itself: answer for those, and skip the rest of this section.
+1. Churches or a place named in the request itself: answer for those. Still read the leave-out list from a saved
+   setup if there is one, but don't start setup if there is none.
 2. The setup file `${CLAUDE_PLUGIN_DATA}/profile.json`, if you can read files and that is a real path.
 3. A block headed "Who Is My Pastor settings" in this conversation, your memory or your instructions.
 4. Nothing found: use the `setup` skill of this plugin first. If nobody is there to answer, say that setup is
@@ -38,8 +39,8 @@ the ZIP).
 1. **Target Sunday.** The coming Sunday (today, if today is Sunday), unless the user gives another date.
 2. **Churches.** The churches named in the request. If none are named: the saved favorites, then the saved nearby
    churches. If the request gives only a place, find churches as the `setup` skill does.
-   Always drop every church on the leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel
-   Orange County".
+   Drop every church on the leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel Orange
+   County". The one exception is a church the user names in this request: answer for it.
 3. **Search each church: two searches. Run the searches for all churches in the same turn.** Use exactly these
    settings, with `search_depth: "advanced"` and `max_results: 5`. Small changes return different posts.
    - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
@@ -65,7 +66,8 @@ the ZIP).
    - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");
    - a date the post itself names ("this Sunday 12/6").
 
-   A post that says "this Sunday" or "next Sunday" means the first Sunday after its posted date. A message dated
+   In a post made on a Sunday, "this Sunday" or "today" means that same day, and "next Sunday" means a week later.
+   In a post made on any other day, "this Sunday" or "next Sunday" means the first Sunday after it. A message dated
    on the target Sunday, or up to two days after it, is that Sunday's message. A post from more than a week
    before the target Sunday is not an announcement for it, even if it says "next week".
    An account's home page (`facebook.com/<name>`, `instagram.com/<name>`) mixes several posts, so never cite it
