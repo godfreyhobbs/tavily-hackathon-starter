@@ -96,7 +96,7 @@ Search only.
 | Plugin (skill + Tavily connector) | Built, passes `claude plugin validate` |
 | Skill for many churches, search only | Runs through `demo.py` |
 | Eval runner (`evals/run_eval.py`) | Runs the golden set and grades it: precision, recall, F1 |
-| Eval set (`evals/cases.jsonl`) | 21 cases, including 3 made-up-church traps |
+| Eval set (`evals/cases.jsonl`) | 24 cases, including 3 made-up-church traps and 2 for the leave-out list |
 | Tested in Duet | No |
 
 ## Risks

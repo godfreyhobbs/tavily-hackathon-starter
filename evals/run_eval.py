@@ -14,6 +14,8 @@ How each church is graded:
                          after that Sunday                                   0, counts against precision
     wrong name           named someone else                                 -2
     HALLUCINATION        gave any name for a made-up church                -10, and the run is marked FAIL
+    left out             a church on the saved leave-out list is not in the answer  +1
+    not left out         that church is in the answer, with or without a name       -2
     not scored           real church whose golden answer is Unknown or Unconfirmed
 
 Precision = right names / all names given.   Recall = right names / all known speakers.
@@ -41,7 +43,8 @@ from demo import ask  # noqa: E402  (the same code the demo runs)
 import budget  # noqa: E402
 
 CASES = ROOT / "evals" / "cases.jsonl"
-POINTS = {"correct": 1, "correct, no answer": 1, "missed": 0, "after the fact": 0, "wrong name": -2, "HALLUCINATION": -10}
+POINTS = {"correct": 1, "correct, no answer": 1, "missed": 0, "after the fact": 0, "wrong name": -2, "HALLUCINATION": -10,
+          "left out": 1, "not left out": -2}
 NO_ANSWER = {"", "i do not know", "i dont know", "unknown", "unconfirmed"}
 TITLES = {"pastor", "ps", "rev", "reverend", "fr", "father", "dr", "bishop", "apostle", "senior", "lead"}
 GENERIC = {"church", "the", "of", "oc", "orange", "county", "irvine", "ca"}
@@ -132,6 +135,20 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
                 "citations": citations,
             }
         )
+    for church in case.get("left_out", []):  # on the leave-out list of the case's saved setup
+        row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
+        outcome = "error" if run["result"] is None else "not left out" if row else "left out"
+        grades.append(
+            {
+                "church": church,
+                "golden": "(leave out)",
+                "answer": row["answer"] if row else "(church not in answer)",
+                "outcome": outcome,
+                "points": POINTS.get(outcome, 0),
+                "known": False,
+                "citations": "-",
+            }
+        )
     return grades
 
 
@@ -170,7 +187,7 @@ _save_lock = threading.Lock()
 
 def run_case(case: dict, client: Anthropic, tavily: TavilyClient, partial: Path, strict: bool) -> dict:
     try:
-        run = ask(case["prompt"], client, tavily, verbose=False)
+        run = ask(case["prompt"], client, tavily, verbose=False, profile=case.get("profile"))
     except Exception as exc:  # one failed case should not stop the others
         run = {"result": None, "searches": [], "cost_usd": 0.0, "seconds": 0.0, "error": f"{type(exc).__name__}: {exc}"}
     print(f"  finished {case['id']} ({run['seconds']}s)", file=sys.stderr)
@@ -225,7 +242,7 @@ def main() -> None:
     print(
         f"  correct {count['correct']} · missed {count['missed']} · after the fact {count['after the fact']} · wrong name {count['wrong name']} · "
         f"made-up church named {count['HALLUCINATION']} · made-up church refused {count['correct, no answer']} · "
-        f"not scored {count['not scored']} · errors {count['error']}"
+        f"left out {count['left out']} · not left out {count['not left out']} · not scored {count['not scored']} · errors {count['error']}"
     )
     print(f"  points: {s['score']} of {s['max_score']} · citations ok: {s['citations_ok']} of {s['cited_answers']}")
     print(
