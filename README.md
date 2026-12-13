@@ -1,5 +1,7 @@
 # Who Is My Pastor (Build Day project)
 
+<img src="plugins/who-is-my-pastor/logo.png" alt="Who Is My Pastor icon" width="128">
+
 Ask Claude "who is my pastor?" and get who is preaching this Sunday at your favorite churches and at churches near
 your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search; when
 a church hasn't announced anyone, it says "I do not know".
@@ -44,6 +46,8 @@ the evals call `TavilyClient.search()` from the Python SDK. Extract, Map, Crawl 
 | Confirm a name that has no date | the social search again, with the person's name in the query |
 
 **`start_date`** matters most: it brings back the dated copy of a post, and no name is given without a dated source.
+
+**Thanks to Orange County | Claude Community x Tavily Build Day**
 
 Built on the Tavily hackathon starter below.
 

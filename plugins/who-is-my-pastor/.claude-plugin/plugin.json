@@ -1,10 +1,12 @@
 {
   "name": "who-is-my-pastor",
+  "displayName": "Who Is My Pastor",
   "version": "0.2.0",
   "description": "Who is preaching this Sunday at your favorite churches and at churches near your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search. After installing, say: set up Who Is My Pastor.",
   "author": {
     "name": "Who Is My Pastor"
   },
+  "repository": "https://github.com/godfreyhobbs/tavily-hackathon-starter",
   "keywords": [
     "church",
     "pastor",
@@ -12,5 +14,6 @@
     "tavily",
     "search"
   ],
-  "privacyPolicyUrl": "https://www.tavily.com/privacy"
+  "privacyPolicyUrl": "https://www.tavily.com/privacy",
+  "icon": "./logo.png"
 }
