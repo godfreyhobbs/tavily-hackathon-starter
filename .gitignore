@@ -10,4 +10,3 @@ evals/runs/
 .claude_spend.tmp
 dist/
 .idea/
-/.mcp.json

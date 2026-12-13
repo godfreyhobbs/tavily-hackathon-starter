@@ -105,7 +105,7 @@ uv run quickstart/agent.py --compare
 
 ## Using Tavily in your coding agent
 
-This repo ships with [`.agents/skills/`](.agents/skills/), [`AGENTS.md`](AGENTS.md), and [`CLAUDE.md`](CLAUDE.md), so coding agents already have Tavily SDK docs and MCP config when you open the project.
+This repo ships with [`.agents/skills/`](.agents/skills/), [`.mcp.json`](.mcp.json), [`AGENTS.md`](AGENTS.md), and [`CLAUDE.md`](CLAUDE.md), so coding agents already have Tavily SDK docs and MCP config when you open the project.
 
 If you want Tavily set up globally across your coding agents (Claude Code, Cursor, Codex):
 
