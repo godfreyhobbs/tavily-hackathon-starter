@@ -48,11 +48,10 @@ To try it without installing: `claude --plugin-dir plugins/who-is-my-pastor`.
 ## Output
 
 ```
-Sunday, March 1
+**Sunday, March 1**
 
-**Example Church, Springfield: Jane Doe**
-"This Sunday, Pastor Jane Doe will be sharing the message!"
-Example Church Facebook, posted Feb 26: https://www.facebook.com/examplechurch/posts/123
+**Jane Doe** at Example Church, Springfield
+"Pastor Jane Doe will be sharing the message!" [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
 
-No speaker announced yet: First Nearby Church, Second Nearby Church.
+**No word yet:** First Nearby Church, Second Nearby Church
 ```

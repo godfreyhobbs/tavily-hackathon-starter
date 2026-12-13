@@ -22,7 +22,7 @@ dated link to the church's own announcement. Claude does the reasoning, Tavily d
 |---|---|---|
 | 1 | "Set up Who Is My Pastor." | One question: ZIP code, favorite churches, churches to leave out |
 | 2 | "92657, no favorites, nothing to leave out." | Churches found near 92657, then the sample run |
-| 3 | (sample run) | **Free Chapel Orange County: Javon Ruff**, with the church's Facebook post from Dec 7 as the source. Other churches: "No speaker announced yet" |
+| 3 | (sample run) | **Javon Ruff** at Free Chapel Orange County, with a link to the church's Facebook post. Other churches: "No word yet" |
 | 4 | Open the source link | The church's own post: "next Sunday... Pastor Javon Ruff speaking live!" |
 | 5 | "I don't like Free Chapel. Leave it out." | The setup is updated and the list comes back without Free Chapel |
 | 6 | "Who is my pastor?" | The saved setup is used: no questions asked |
@@ -50,4 +50,4 @@ Each run costs about $0.50 of Claude API credits and about 40 Tavily credits.
   the dated source; excluding "Free Chapel" removed it; the Free Chapel lookup returned Javon Ruff 6 of 6 times.
 - Not tested: the plugin inside claude.ai or Duet. Rehearse there before presenting.
 - The Javon Ruff answer rests on one Facebook post. If Tavily stops returning its dated copy, the honest answer
-  becomes "No speaker announced yet".
+  becomes "No word yet" ("No speaker announced yet" in the terminal).

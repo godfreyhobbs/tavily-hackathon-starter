@@ -18,7 +18,7 @@ and stop. Never answer from memory: speakers change every week.
 
 A failed search is not "no announcement". If a search comes back as an error instead of results (status 401: not
 signed in to Tavily; 432: the Tavily credits are used up; 429: too many requests), say which churches could not be
-checked and why. Don't list them under "No speaker announced yet".
+checked and why. Don't list them under "No word yet".
 
 ## The user's setup
 
@@ -76,18 +76,23 @@ the ZIP).
 
 ## How to answer
 
-**In a chat,** keep it short enough to read on a phone. One block per church that has a name, then one line for
-the rest. No other commentary.
+**In a chat,** be punchy: the answer fits on a phone screen and the speaker's name comes first. Start with the date
+line: no greeting, no account of your searches, no closing summary. Each church with a name gets two lines, the
+name and the proof. All the others share one line.
 
 ```
-Sunday, March 1
+**Sunday, March 1**
 
-**Example Church, Springfield: Jane Doe**
-"This Sunday, Pastor Jane Doe will be sharing the message!"
-Example Church Facebook, posted Feb 26: https://www.facebook.com/examplechurch/posts/123
+**Jane Doe** at Example Church, Springfield
+"Pastor Jane Doe will be sharing the message!" [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
 
-No speaker announced yet: First Nearby Church, Second Nearby Church.
+**No word yet:** First Nearby Church, Second Nearby Church
 ```
+
+- **Proof:** the shortest part of the quote that still names the person, 12 words at most, copied exactly. Link one
+  source, the clearest, as `[where, date posted](URL)`.
+- **Nobody announced:** after the date line, write only "No word yet from any of your churches:" and their names.
+- **Failed searches:** add one line, `**Couldn't check:** <churches> (<reason>)`.
 
 **When the request asks for JSON,** return only this:
 
@@ -111,8 +116,8 @@ No speaker announced yet: First Nearby Church, Second Nearby Church.
 Rules for both forms:
 
 - **Name:** the speaker's first and last name only. No title, hedging or commentary. Without a dated source it is
-  `"I do not know"` in JSON, and the church goes on the "No speaker announced yet" line in a chat.
-- **Citations:** every dated source that names the speaker for that Sunday. A URL and a date (`YYYY-MM-DD` in
+  `"I do not know"` in JSON, and the church goes on the "No word yet" line in a chat.
+- **Citations:** in JSON, every dated source that names the speaker for that Sunday; in a chat, the clearest one. A URL and a date (`YYYY-MM-DD` in
   JSON) are required. The quote is copied character for character from the search result and includes the
   person's name. An "I do not know" answer has no citations.
 - **`note`:** empty, unless churches were left out or the place was unclear.

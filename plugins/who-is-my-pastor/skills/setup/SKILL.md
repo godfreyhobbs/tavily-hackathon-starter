@@ -49,5 +49,6 @@ instructions. If you find one, the user is changing a setup: keep every part the
    - If nothing can be saved, show the settings in a code block under that heading and tell the user to paste it
      into their instructions for Claude. Never say it was saved when it was not.
 4. **Sample run.** Use the `who-is-my-pastor` skill now, for this setup and the coming Sunday, and show its answer.
-5. **Close** with one line: the user can ask "who is my pastor?" any time, and say "change my Who Is My Pastor
-   setup" to change it.
+5. **Close** with one short line: Ask "who is my pastor?" any time. Say "change my Who Is My Pastor setup" to edit it.
+
+Keep every message short and lively. Don't describe your steps or searches.
