@@ -38,17 +38,22 @@ the ZIP).
 
 1. **Target Sunday.** The coming Sunday (today, if today is Sunday), unless the user gives another date.
 2. **Churches.** The churches named in the request. If none are named: the saved favorites, then the saved nearby
-   churches. If the request gives only a place, find churches as the `setup` skill does.
+   churches. If the request gives only a place, find its churches first. Name the place's city (or the ZIP's) and
+   the cities next to it: people drive to church. Run these searches in the same turn, with
+   `search_depth: "advanced"` and `max_results: 20`: `churches in <city, state>` for each of up to three cities,
+   and `best churches in <city, state>` and `largest churches in <city, state>` for the one with the most
+   residents, which is often not the ZIP's own city. Keep the
+   8 churches that the most results name or that are described as large, not the 8 closest.
    Drop every church on the leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel Orange
    County". The one exception is a church the user names in this request: answer for it.
 3. **Search each church: two searches. Run the searches for all churches in the same turn.** Use exactly these
-   settings, with `search_depth: "advanced"` and `max_results: 5`. Small changes return different posts.
+   settings, with `search_depth: "advanced"`. Small changes return different posts.
    - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
-     `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
+     `max_results: 5` and `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
      print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
      city to the query.
    - **Social posts from the last week.** `query`: `<church name> <city> this Sunday pastor speaking`, with
-     `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]` and `start_date` set to the target
+     `max_results: 10`, `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]` and `start_date` set to the target
      Sunday minus 7 days (`YYYY-MM-DD`). The start date is what brings back the dated copy of a post.
 4. **Pick the speaker.** Use sources from the church's own site or accounts that name who gives the Sunday message
    on *that* Sunday. Last week's speaker is not this week's. These don't count: a different church, a person with
@@ -56,11 +61,15 @@ the ZIP).
    pastor's name on a general page. If nothing in the results belongs to a church with that name in that place,
    the answer is "I do not know".
 5. **Always follow up names that have no date.** For each church that still has no dated source, list every
-   person the results name as speaking at this church, starting with names from the last week's posts. Run one
+   person the results name as speaking at this church. Start with a name shown next to the target Sunday's date,
+   even on an account's home page, then names from the last week's posts. Run one
    more search for each of them, up to three people per church. `query`: `<person> <church name> <Month D>`, with
    `include_domains`: `["facebook.com", "instagram.com", "youtube.com"]`, the same `start_date` and
    `max_results: 5`. Do this even when you are checking many churches. Use a name only if a dated source ties
    that person to that Sunday at this church.
+   **If the target Sunday has passed** and a church still has no dated source, run one more search for it. `query`:
+   `<church name> sermon <Month YYYY>`, with `include_domains`: `["youtube.com"]`, `start_date` set to the target
+   Sunday and `max_results: 5`. Churches post the message on their own channel that day or within two days after.
 6. **Date every citation.** A source's date is one of:
    - the `Posted:` or `Published:` time shown with a social post, or "Video by <account> on <date>";
    - the date printed next to a message, sermon or event ("November 22, 2026 By ...", "Sun, Dec 6, 2026");

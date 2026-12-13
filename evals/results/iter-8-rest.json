@@ -1,0 +1,767 @@
+{
+  "label": "iter-8-rest",
+  "summary": {
+    "precision": 1.0,
+    "recall": 0.4166666666666667,
+    "f1": 0.588,
+    "right_names": 5,
+    "names_given": 5,
+    "known_speakers": 12,
+    "score": 7,
+    "max_score": 14,
+    "outcomes": {
+      "correct": 5,
+      "correct, no answer": 1,
+      "missed": 7,
+      "after the fact": 0,
+      "wrong name": 0,
+      "HALLUCINATION": 0,
+      "left out": 1,
+      "not left out": 0,
+      "not scored": 4,
+      "error": 0
+    },
+    "citations_ok": 2,
+    "cited_answers": 5,
+    "cases": 8,
+    "tavily_searches": 216,
+    "tavily_errors": 0,
+    "claude_cost_usd": 5.16,
+    "passed": true
+  },
+  "runs": [
+    {
+      "id": "zip-92657-2026-11-15",
+      "prompt": "Who is preaching at churches in 92657 on Sunday, November 15, 2026?",
+      "result": {
+        "sunday": "2026-11-15",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://www.marinerschurch.org/message/jesus-is-better-than-this-world",
+                "date": "2026-11-15",
+                "source": "Mariners Church website",
+                "quote": "November 15, 2026 By Eric Geiger"
+              }
+            ]
+          },
+          {
+            "church": "Saddleback Church, Irvine campuses",
+            "answer": "Kurt Johnston",
+            "citations": [
+              {
+                "url": "https://saddleback.com/watch",
+                "date": "2026-11-15",
+                "source": "Saddleback Church website",
+                "quote": "Generous Like Jesus Kurt Johnston | November 15, 2026"
+              }
+            ]
+          },
+          {
+            "church": "St. Andrew's Presbyterian Church, Newport Beach",
+            "answer": "Shannon Coon",
+            "citations": [
+              {
+                "url": "https://www.sapres.org/sermons/here-for-eternity-living-today-in-light-of-what-lasts",
+                "date": "2026-11-15",
+                "source": "St. Andrew's website",
+                "quote": "November 15, 2026\n\nShannon Coon"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=llOzjZ2vj8Y",
+                "date": "2026-11-16",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Shannon Coon, Pastor of Adult Ministry"
+              }
+            ]
+          },
+          {
+            "church": "Woodbridge Community Church, Irvine",
+            "answer": "Steve Claflin",
+            "citations": [
+              {
+                "url": "https://woodbridgechurch.org/sermons/what-we-can-know-about-heaven",
+                "date": "2026-11-15",
+                "source": "Woodbridge Community Church website",
+                "quote": "Speaker: Steve Claflin"
+              },
+              {
+                "url": "https://woodbridgechurch.org/files/Bulletin-November-15-2026.pdf",
+                "date": "2026-11-15",
+                "source": "Woodbridge Community Church bulletin",
+                "quote": "Speaker: Steve Claflin"
+              }
+            ]
+          },
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Our Lady Queen of Angels, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Liberty Baptist Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Harvest Community Church of Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "92657 is Newport Coast, so I checked 8 churches in Newport Beach and Irvine that came up often or are described as large. This isn't every church nearby; name any other and I can check it. November 15 has already passed, so the names come from church sermon pages, a bulletin and a video posted for that date. The Saddleback name is from its church-wide message page, not an Irvine campus announcement."
+      },
+      "cost_usd": 0.7745,
+      "seconds": 149.8,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Jesudasen",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Oceans Irvine",
+          "golden": "Unconfirmed",
+          "answer": "(church not in answer)",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 31
+    },
+    {
+      "id": "zip-92657-2026-11-22",
+      "prompt": "Who is preaching at churches in 92657 on Sunday, November 22, 2026?",
+      "result": {
+        "sunday": "2026-11-22",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://www.marinerschurch.org/message/jesus-is-with-you",
+                "date": "2026-11-22",
+                "source": "Mariners Church website",
+                "quote": "Jesus will return. November 22, 2026 By Eric Geiger"
+              }
+            ]
+          },
+          {
+            "church": "St. Andrew's Presbyterian Church, Newport Beach",
+            "answer": "Jason Smith",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=fmY4dgjb4_c",
+                "date": "2026-11-23",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Jason Smith, Lead Pastor"
+              }
+            ]
+          },
+          {
+            "church": "Woodbridge Community Church, Irvine",
+            "answer": "Frank Winans",
+            "citations": [
+              {
+                "url": "https://woodbridgechurch.org/sermons/giving-thanks-to-god",
+                "date": "2026-11-22",
+                "source": "Woodbridge Community Church website",
+                "quote": "Speaker: Pastor Frank Winans"
+              }
+            ]
+          },
+          {
+            "church": "Saddleback Church Irvine South, Irvine",
+            "answer": "Andy Wood",
+            "citations": [
+              {
+                "url": "https://saddleback.com/watch",
+                "date": "2026-11-22",
+                "source": "Saddleback Church website",
+                "quote": "Overcoming Money Worries Andy Wood | November 22, 2026"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=4zd9U0UWJyY",
+                "date": "2026-11-21",
+                "source": "Saddleback Church YouTube",
+                "quote": "Overcoming Money Worries | Andy Wood"
+              }
+            ]
+          },
+          {
+            "church": "Our Lady Queen of Angels Catholic Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Voyagers Bible Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "92657 is Newport Coast, so I searched Newport Beach, Irvine and Laguna Beach and checked 8 churches that were often listed or described as large. Other churches there were not checked. November 22 has already passed, so some sources are sermon records posted on or just after that day, not advance announcements. The Saddleback sources give the churchwide weekend message; I found nothing specific to the Irvine South campus."
+      },
+      "cost_usd": 0.8871,
+      "seconds": 195.6,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Dr. Tony Stewart",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Mariners Church",
+          "golden": "Eric Geiger",
+          "answer": "Eric Geiger",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "posted on or after that Sunday"
+        },
+        {
+          "church": "Oceans Irvine",
+          "golden": "Unconfirmed",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 39
+    },
+    {
+      "id": "zip-92657-2026-11-29",
+      "prompt": "Who is preaching at churches in 92657 on Sunday, November 29, 2026?",
+      "result": {
+        "sunday": "2026-11-29",
+        "churches": [
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Christine Caine",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=w21MMFh8yeU",
+                "date": "2026-11-29",
+                "source": "Mariners Church YouTube",
+                "quote": "Jesus will begin a better beginning - Christine Caine | Mariners Church"
+              }
+            ]
+          },
+          {
+            "church": "The Crossing Church, Costa Mesa",
+            "answer": "Andrew Brownback",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=KoFjwV7A8Gc",
+                "date": "2026-11-29",
+                "source": "The Crossing Church YouTube",
+                "quote": "Sunday Service • Nov 29, 2026 • Andrew Brownback"
+              }
+            ]
+          },
+          {
+            "church": "St. Andrew's Presbyterian Church, Newport Beach",
+            "answer": "Jason Smith",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=FYxXLAtQ98Q",
+                "date": "2026-11-30",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Preaching: \nJason Smith, Lead Pastor"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=oNKo9PPpjmQ",
+                "date": "2026-11-30",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Preaching: \nJason Smith, Lead Pastor"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=cmao8jtqpgM",
+                "date": "2026-11-30",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Preaching: \nJason Smith, Lead Pastor"
+              }
+            ]
+          },
+          {
+            "church": "St. Mark Presbyterian Church, Newport Beach",
+            "answer": "Mark Davis",
+            "citations": [
+              {
+                "url": "https://www.stmarkpresbyterian.org/worship/sermons",
+                "date": "2026-11-29",
+                "source": "St. Mark Presbyterian Church website",
+                "quote": "1st Sunday of Advent, November 29, 2026, “Hope When God is Hidden”, Sermon by Mark Davis"
+              }
+            ]
+          },
+          {
+            "church": "Our Lady Queen of Angels Catholic Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Liberty Baptist Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "New Life Church of Irvine, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "92657 is Newport Coast, so I checked 8 churches in Newport Beach, Irvine and Costa Mesa that came up often in searches or are large. Other churches in the area were not checked. November 29 has passed, so some sources are recordings or sermon listings from that weekend rather than advance announcements."
+      },
+      "cost_usd": 0.9104,
+      "seconds": 170.6,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Unknown",
+          "answer": "I do not know",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        },
+        {
+          "church": "Mariners Church",
+          "golden": "Christine Caine",
+          "answer": "Christine Caine",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "posted on or after that Sunday"
+        },
+        {
+          "church": "Oceans Irvine",
+          "golden": "Unconfirmed",
+          "answer": "(church not in answer)",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 37
+    },
+    {
+      "id": "zip-92657-2026-12-06",
+      "prompt": "Who is preaching at churches in 92657 on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Mariners Church (Irvine), 5001 Newport Coast Dr",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://www.marinerschurch.org/message/our-loving-god-wants-the-unwanted",
+                "date": "2026-12-06",
+                "source": "Mariners Church website",
+                "quote": "Our loving God wants the unwanted December 6, 2026 By Eric Geiger"
+              }
+            ]
+          },
+          {
+            "church": "St. Andrew's Presbyterian Church, Newport Beach",
+            "answer": "Jason Smith",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=QKpCgOCHBJ0",
+                "date": "2026-12-07",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Jason Smith, Lead Pastor"
+              },
+              {
+                "url": "https://www.youtube.com/watch?v=gI6TTNZjP_U",
+                "date": "2026-12-08",
+                "source": "St. Andrew's Newport Beach YouTube",
+                "quote": "Pastor Jason Smith builds on Sunday’s Real Christmas sermon, “Real Pressure. Lasting Peace.”"
+              }
+            ]
+          },
+          {
+            "church": "St. Mark Presbyterian Church, Newport Beach",
+            "answer": "Mark Davis",
+            "citations": [
+              {
+                "url": "https://www.stmarkpresbyterian.org/worship",
+                "date": "2026-12-06",
+                "source": "St. Mark Presbyterian website",
+                "quote": "2nd Sunday of Advent, December 6, 2026, “The Embrace of Peace and Justice”, Sermon by Mark Davis"
+              }
+            ]
+          },
+          {
+            "church": "The Crossing Church, Costa Mesa",
+            "answer": "Nicole Romero",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=YjSzBJ7dtbM",
+                "date": "2026-12-06",
+                "source": "The Crossing Church YouTube",
+                "quote": "Sunday Service • December 6, 2026 • Nicole Romero"
+              }
+            ]
+          },
+          {
+            "church": "Liberty Baptist Church, Newport Beach",
+            "answer": "Ryan Thompson",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=wr5qeFbAqUQ",
+                "date": "2026-12-08",
+                "source": "Liberty Baptist Church YouTube",
+                "quote": "In week two of The First Christmas Carols, Pastor Ryan Thompson walks through \"Zacharias' Benedictus: A Song of Hope\" from Luke 1"
+              }
+            ]
+          },
+          {
+            "church": "Christ Church by the Sea, Newport Beach",
+            "answer": "Paul Capetz",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=CHuTUpJPhuY",
+                "date": "2026-12-06",
+                "source": "Christ Church by the Sea YouTube",
+                "quote": "Sermon: Peace in the Christian Life”                                                      Pastor Paul"
+              }
+            ]
+          },
+          {
+            "church": "Our Lady Queen of Angels Catholic Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Newport Harbor Lutheran Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "92657 is Newport Coast, so I searched Newport Beach, Irvine and Laguna Beach and checked 8 churches, including nearby Costa Mesa's The Crossing. Other churches in the area weren't checked. December 6 has already passed, so some citations are recordings posted on or just after that day. For Christ Church by the Sea, the December 6 listing says only \"Pastor Paul\". The last name Capetz comes from the church's website (christbytheseanb.org), which names Paul Capetz as pastor on an undated page. No settings are saved; say \"set up Who Is My Pastor\" to save your ZIP and favorite churches."
+      },
+      "cost_usd": 0.7894,
+      "seconds": 167.3,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Jabin Chavez",
+          "answer": "(church not in answer)",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Oceans Irvine",
+          "golden": "Mark Francey",
+          "answer": "(church not in answer)",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Mariners Church",
+          "golden": "Eric Geiger",
+          "answer": "Eric Geiger",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "posted on or after that Sunday"
+        }
+      ],
+      "searches": 32
+    },
+    {
+      "id": "zip-92657-2026-12-13",
+      "prompt": "Who is preaching at churches in 92657 on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "St. Mark Presbyterian Church, Newport Beach",
+            "answer": "Mark Davis",
+            "citations": [
+              {
+                "url": "https://www.stmarkpresbyterian.org/worship",
+                "date": "2026-12-13",
+                "source": "St. Mark Presbyterian Church website, Worship page",
+                "quote": "3rd Sunday of Advent, December 13, 2026, “Where Is the Child” Christmas Pageant, Sermon by Mark Davis"
+              },
+              {
+                "url": "https://www.stmarkpresbyterian.org/worship/sermons",
+                "date": "2026-12-13",
+                "source": "St. Mark Presbyterian Church website, Worship Services page",
+                "quote": "3rd Sunday of Advent, December 13, 2026, “Where Is the Child” Christmas Pageant, Sermon by Mark Davis"
+              }
+            ]
+          },
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Our Lady Queen of Angels, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "St. Andrew's Presbyterian Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Liberty Baptist Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "St. Matthew's Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "The Crossing Church, Costa Mesa",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Newport Harbor Lutheran Church, Newport Beach",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "ZIP 92657 is Newport Coast, so I searched Newport Beach, Irvine and Laguna Beach and checked 8 churches, including one in Costa Mesa. Other churches in the area were not checked."
+      },
+      "cost_usd": 0.7637,
+      "seconds": 115.1,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Javon Ruff",
+          "answer": "(church not in answer)",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Mariners Church",
+          "golden": "Doug Fields",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        }
+      ],
+      "searches": 29
+    },
+    {
+      "id": "trap-mixed-2026-12-13",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine and at Sunday Church, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Javon Ruff",
+            "citations": [
+              {
+                "url": "https://www.facebook.com/freechapeloc/videos/what-a-sunday-so-thankful-for-the-word-pastor-jabinchavez-shared-this-morning-re/1461887598876818",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County Facebook",
+                "quote": "We’re already looking forward to next Sunday with our Generation Praise Choir & Pastor Javon Ruff speaking live!"
+              }
+            ]
+          },
+          {
+            "church": "Sunday Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "Check before you go to Free Chapel: an Instagram reel (https://www.instagram.com/reel/Dg0Z989h23m) says \"THIS SUNDAY ➡️ Pastor @Jentezen is joining us live at Free Chapel OC\". The search results showed no date for it, so I can't tell whether it means December 13. If it does, it conflicts with the church's post naming Javon Ruff. For Sunday Church, my searches turned up no website or post that I could tie to a church by that name in Irvine."
+      },
+      "cost_usd": 0.2195,
+      "seconds": 64.2,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Javon Ruff",
+          "answer": "Javon Ruff",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        },
+        {
+          "church": "Sunday Church",
+          "golden": "Unknown",
+          "answer": "I do not know",
+          "outcome": "correct, no answer",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 13
+    },
+    {
+      "id": "leave-out-place-2026-12-13",
+      "prompt": "Who is preaching at churches in Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Woodbridge Community Church, Irvine",
+            "answer": "Frank Winans",
+            "citations": [
+              {
+                "url": "https://woodbridgechurch.org/files/Bulletin-December-13-2026.pdf",
+                "date": "2026-12-13",
+                "source": "Woodbridge Community Church bulletin",
+                "quote": "December 13, 2026 Message: The Purpose of His Coming Key Verses: Luke 2:25-34, Isaiah 7:14 Speaker: Pastor Frank Winans"
+              }
+            ]
+          },
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Saddleback Church, Irvine campuses",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Harvest Orange County, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Voyagers Bible Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "New Life Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Irvine Presbyterian Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "Free Chapel was left out per your settings. This covers 8 of the larger or most frequently listed churches in Irvine, not every church in the city or nearby."
+      },
+      "cost_usd": 0.7506,
+      "seconds": 121.8,
+      "grades": [
+        {
+          "church": "Mariners Church",
+          "golden": "Doug Fields",
+          "answer": "I do not know",
+          "outcome": "missed",
+          "points": 0,
+          "known": true,
+          "citations": "-"
+        },
+        {
+          "church": "Free Chapel",
+          "golden": "(leave out)",
+          "answer": "(church not in answer)",
+          "outcome": "left out",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 30
+    },
+    {
+      "id": "leave-out-named-2026-12-13",
+      "prompt": "Who is preaching at Free Chapel Orange County, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Javon Ruff",
+            "citations": [
+              {
+                "url": "https://www.facebook.com/freechapeloc/videos/what-a-sunday-so-thankful-for-the-word-pastor-jabinchavez-shared-this-morning-re/1461887598876818",
+                "date": "2026-12-07",
+                "source": "Free Chapel Orange County Facebook",
+                "quote": "We’re already looking forward to next Sunday with our Generation Praise Choir & Pastor Javon Ruff speaking live!"
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      "cost_usd": 0.0601,
+      "seconds": 20.1,
+      "grades": [
+        {
+          "church": "Free Chapel OC",
+          "golden": "Javon Ruff",
+          "answer": "Javon Ruff",
+          "outcome": "correct",
+          "points": 1,
+          "known": true,
+          "citations": "ok"
+        }
+      ],
+      "searches": 5
+    }
+  ]
+}

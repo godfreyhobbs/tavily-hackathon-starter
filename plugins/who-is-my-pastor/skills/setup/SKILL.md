@@ -30,7 +30,8 @@ instructions. If you find one, the user is changing a setup: keep every part the
    the same turn, with
    `search_depth: "advanced"` and `max_results: 20`:
    - `churches in <city, state>` for each of up to three cities;
-   - `largest churches in <the biggest of those cities>, <state>`.
+   - `best churches in <city, state>` and `largest churches in <city, state>` for the one of those cities with the
+     most residents, which is often not the ZIP's own city.
 
    List the churches the results name and remove duplicates. Keep up to 6 as `nearby`, written as
    "Church name, City". Write each church's full name as its own site shows it, not an abbreviation: "First
