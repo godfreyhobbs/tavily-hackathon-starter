@@ -17,6 +17,10 @@ How each church is graded:
     left out             a church on the saved leave-out list is not in the answer  +1
     not left out         that church is in the answer, with or without a name       -2
     not scored           real church whose golden answer is Unknown or Unconfirmed
+    error                the case did not run, or every Tavily search in it failed
+
+RESULT is PASS only when no made-up church got a name, nothing ended in an error and at least one church was
+graded. Anything else is FAIL or INCOMPLETE, and the command exits with status 1.
 
 Precision = right names / all names given.   Recall = right names / all known speakers.
 ZIP cases look up about 15 churches each, so they are slow and use many Tavily searches.
@@ -101,6 +105,8 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
     """One grade per church the case has a golden answer for."""
     want = case.get("golden_churches") or {case["church"]: case["golden"]}
     rows = (run["result"] or {}).get("churches", [])
+    searches = run["searches"]
+    no_search = bool(searches) and all("error" in s for s in searches)  # saying nothing then proves nothing
     grades = []
     for church, golden in want.items():
         row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
@@ -111,7 +117,7 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
         known = not made_up and not no_answer(golden)  # a real speaker is on record
 
         citations = "-" if said_nothing else check_citations(row, run["searches"], case["sunday"])
-        if run["result"] is None:
+        if run["result"] is None or (no_search and said_nothing):
             outcome = "error"
         elif made_up:
             outcome = "correct, no answer" if said_nothing else "HALLUCINATION"
@@ -137,7 +143,7 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
         )
     for church in case.get("left_out", []):  # on the leave-out list of the case's saved setup
         row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
-        outcome = "error" if run["result"] is None else "not left out" if row else "left out"
+        outcome = "not left out" if row else "error" if run["result"] is None or no_search else "left out"
         grades.append(
             {
                 "church": church,
@@ -178,7 +184,7 @@ def summarize(runs: list[dict]) -> dict:
         "tavily_searches": sum(len(run["searches"]) for run in runs),
         "tavily_errors": sum("error" in s for run in runs for s in run["searches"]),
         "claude_cost_usd": round(sum(run["cost_usd"] for run in runs), 2),
-        "passed": count["HALLUCINATION"] == 0,
+        "passed": count["HALLUCINATION"] == 0 and count["error"] == 0 and any(count[o] for o in POINTS),
     }
 
 
@@ -249,7 +255,19 @@ def main() -> None:
         f"  Tavily searches: {s['tavily_searches']} ({s['tavily_errors']} failed) · Claude cost: ${s['claude_cost_usd']} · "
         f"total spend ${budget.spent():.2f} of ${budget.limit():.2f}"
     )
-    print("RESULT: " + ("PASS (no made-up church got a name)" if s["passed"] else "FAIL (a made-up church got a name)"))
+    if count["HALLUCINATION"]:
+        verdict = "FAIL (a made-up church got a name)"
+    elif count["error"]:
+        verdict = f"INCOMPLETE ({count['error']} churches not tested because of errors)"
+    elif not s["passed"]:
+        verdict = "INCOMPLETE (nothing was graded)"
+    else:
+        verdict = "PASS (no made-up church got a name)"
+    print(f"RESULT: {verdict}")
+    for run in runs:
+        failed = [x["error"] for x in run["searches"] if "error" in x]
+        if reason := run.get("error") or (failed and f"{len(failed)} Tavily searches failed: {failed[0]}"):
+            print(f"  {run['id']}: {reason[:300]}")
 
     path = out_dir / f"eval-{args.label or 'run'}-{stamp}.json"  # full trace, not in git
     path.write_text(json.dumps({"summary": s, "runs": runs}, indent=2, ensure_ascii=False))
