@@ -47,6 +47,13 @@ the evals call `TavilyClient.search()` from the Python SDK. Extract, Map, Crawl 
 
 **`start_date`** matters most: it brings back the dated copy of a post, and no name is given without a dated source.
 
+## License
+
+**Who Is My Pastor is proprietary: all rights reserved.** You may install and use it yourself, but you may not copy,
+modify or redistribute it without written permission. See the
+[plugin license](plugins/who-is-my-pastor/LICENSE) for the files it covers. The Tavily starter code in this repo keeps
+its own [MIT license](LICENSE).
+
 **Thanks to Orange County | Claude Community x Tavily Build Day**
 
 Built on the Tavily hackathon starter below.
