@@ -42,8 +42,9 @@ the evals call `TavilyClient.search()` from the Python SDK. Extract, Map, Crawl 
 |---|---|
 | Find churches near a ZIP | `search_depth: "advanced"`, `max_results: 20` |
 | Check the church's own site for that Sunday | `search_depth: "advanced"`, `max_results: 5`, `include_domains`: the church's site |
-| Find last week's social posts | the same, with `include_domains`: Facebook, Instagram, YouTube, and **`start_date`**: that Sunday minus 7 days |
-| Confirm a name that has no date | the social search again, with the person's name in the query |
+| Find last week's social posts | `search_depth: "advanced"`, `max_results: 10`, `include_domains`: Facebook, Instagram, YouTube, and **`start_date`**: that Sunday minus 7 days |
+| Confirm a name that has no date | the social search again with `max_results: 5` and the person's name in the query |
+| Find the message after that Sunday has passed | `max_results: 5`, `include_domains`: YouTube, `start_date`: that Sunday |
 
 **`start_date`** matters most: it brings back the dated copy of a post, and no name is given without a dated source.
 

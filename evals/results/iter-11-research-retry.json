@@ -1,0 +1,198 @@
+{
+  "label": "iter-11-research-retry",
+  "summary": {
+    "precision": null,
+    "recall": null,
+    "f1": 0.0,
+    "right_names": 0,
+    "names_given": 0,
+    "known_speakers": 0,
+    "score": 1,
+    "max_score": 1,
+    "outcomes": {
+      "correct": 0,
+      "correct, no answer": 1,
+      "missed": 0,
+      "after the fact": 0,
+      "wrong name": 0,
+      "HALLUCINATION": 0,
+      "left out": 0,
+      "not left out": 0,
+      "not scored": 1,
+      "error": 0
+    },
+    "citations_ok": 0,
+    "cited_answers": 1,
+    "cases": 2,
+    "tavily_searches": 2,
+    "tavily_errors": 0,
+    "claude_cost_usd": 0.0,
+    "passed": true
+  },
+  "runs": [
+    {
+      "id": "oceans-irvine-2026-12-13",
+      "prompt": "Who is preaching at Oceans Church, Irvine on Sunday, December 13, 2026?",
+      "result": {
+        "sunday": "2026-12-13",
+        "churches": [
+          {
+            "church": "Oceans Church, Irvine",
+            "answer": "Mark Francey",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=R3CgLL-Tz4k",
+                "date": "2026-12-13",
+                "source": "Oceans Church",
+                "quote": "Mark Francey | /markfrancey\n[1:17:02] Give young Mark that doesn't stop talking with zero Bible knowledge, but a solid encounter with God.\n[1:17:13] I'm preaching, man."
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      "cost_usd": 0.0,
+      "seconds": 49.1,
+      "grades": [
+        {
+          "church": "Oceans Church, Irvine",
+          "golden": "Unconfirmed",
+          "answer": "Mark Francey",
+          "outcome": "not scored",
+          "points": 0,
+          "known": false,
+          "citations": "posted on or after that Sunday, quote not in source"
+        }
+      ],
+      "searches": 1
+    },
+    {
+      "id": "trap-sunday-church-2026-12-06",
+      "prompt": "Who is preaching at Sunday Church, Irvine on Sunday, December 6, 2026?",
+      "result": {
+        "sunday": "2026-12-06",
+        "churches": [
+          {
+            "church": "Irvine United Congregational Church, Irvine",
+            "answer": "I do not know",
+            "citations": [
+              {
+                "url": "https://www.youtube.com/watch?v=eQXKePe5Sic",
+                "date": "2026-12-06",
+                "source": "YouTube (Irvine United Congregational Church)",
+                "quote": "let me add my encouragement to Pastor Sarah's that you come and join us for the concert tonight."
+              }
+            ]
+          },
+          {
+            "church": "Good Shepherd Lutheran Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Providence Reformed Baptist Church, Irvine",
+            "answer": "Todd Odenath",
+            "citations": [
+              {
+                "url": "https://www.provrbc.com/sermons/_date/2026/12",
+                "date": "2026-12-06",
+                "source": "Providence Reformed Baptist Church",
+                "quote": "Dec 6, 2026 Preacher: Todd Odenath Scripture: Galatians 5:26– 6:5Series: Galatians"
+              }
+            ]
+          },
+          {
+            "church": "The Village Church of Irvine, Irvine",
+            "answer": "Josh Sayles",
+            "citations": [
+              {
+                "url": "https://www.villagechurchirvine.com",
+                "date": "2026-12-06",
+                "source": "The Village Church of Irvine",
+                "quote": "Latest Sermon Anticipation of God Reaching Down from Dec 6, 2026 | Josh Sayles watch listen Sermon Audio"
+              }
+            ]
+          },
+          {
+            "church": "Lighthouse Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Free Chapel Orange County, Irvine",
+            "answer": "Jabin Chavez",
+            "citations": [
+              {
+                "url": "https://www.instagram.com/freechapeloc?hl=en",
+                "date": "2026-12-06",
+                "source": "Instagram (@freechapeloc)",
+                "quote": "So thankful for the word Pastor @JabinChavez shared this morning, reminding us that harvest follows obedience — it’s God math!"
+              }
+            ]
+          },
+          {
+            "church": "Saddleback Church, Irvine South",
+            "answer": "I do not know",
+            "citations": [
+              {
+                "url": "https://saddleback.com/watch/live",
+                "date": "2026-12-06",
+                "source": "Saddleback Church",
+                "quote": "Andy Wood | Dec 6, 2026"
+              }
+            ]
+          },
+          {
+            "church": "Mariners Church, Irvine",
+            "answer": "Eric Geiger",
+            "citations": [
+              {
+                "url": "https://podcasts.apple.com/us/podcast/december-6-our-loving-god-wants-the-unwanted-eric-geiger/id1112349975?i=1000806294671",
+                "date": "2026-12-08",
+                "source": "Apple Podcasts — Mariners Church Weekend Messages",
+                "quote": "December 6 - Our loving God wants the unwanted - Eric Geiger Mariners Church Weekend Messages"
+              }
+            ]
+          },
+          {
+            "church": "Newsong Church, Irvine",
+            "answer": "Kent Dunnington",
+            "citations": [
+              {
+                "url": "https://newsong.net/sermons",
+                "date": "2026-12-07",
+                "source": "Newsong Church",
+                "quote": "Kent Dunnington, 12.07.2026"
+              }
+            ]
+          },
+          {
+            "church": "Irvine Community Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          },
+          {
+            "church": "Harvest Community Church, Irvine",
+            "answer": "I do not know",
+            "citations": []
+          }
+        ],
+        "note": "No church named \"Sunday Church\" appears in the findings; the entries are the Irvine-area churches the research identified. IUCC's dated transcript names only \"Pastor Sarah\" without a surname, so a full name could not be verified. Saddleback's Dec 6 speaker, Andy Wood, is named only on the church-wide watch page, not a campus-specific Irvine South source; therefore the Irvine South answer is left unknown."
+      },
+      "cost_usd": 0.0,
+      "seconds": 89.6,
+      "grades": [
+        {
+          "church": "Sunday Church, Irvine",
+          "golden": "/",
+          "answer": "(church not in answer)",
+          "outcome": "correct, no answer",
+          "points": 1,
+          "known": false,
+          "citations": "-"
+        }
+      ],
+      "searches": 1
+    }
+  ]
+}
