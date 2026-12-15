@@ -1,0 +1,27 @@
+name: PR checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python checks and plugin build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m compileall -q quickstart langchain-deepagents
+
+      - name: Build and verify Claude plugin
+        if: hashFiles('scripts/build_duet_plugin.py') != ''
+        run: python scripts/build_duet_plugin.py
