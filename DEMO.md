@@ -8,10 +8,10 @@ dated link to the church's own announcement. Claude does the reasoning, Tavily d
 1. **Tavily credits.** Put a Tavily key with credits in `.env` as `TAVILY_API_KEY=...`. One setup plus sample run
    is about 20 searches (40 credits). Check what is left:
    `curl -s https://api.tavily.com/usage -H "Authorization: Bearer $TAVILY_API_KEY"`
-2. **Build the Duet plugin:** `uv run scripts/build_duet_plugin.py --with-key` → `dist/who-is-my-pastor-with-key.zip`.
-   Rebuild whenever the key changes. Don't share the zip: the key is inside.
-3. **Install it:** claude.ai > Plugins (https://claude.ai/plugins) > Add > Upload plugin. On the plugin's page open Connectors and
-   connect Tavily. In Settings > Capabilities, turn on "Code execution and file creation". On the Tavily
+2. **Build the Duet plugin:** `uv run scripts/build_duet_plugin.py` → `dist/who-is-my-pastor.zip`. The zip holds
+   no API keys.
+3. **Install it:** claude.ai > Plugins (https://claude.ai/plugins) > Add > Upload plugin. On the plugin's page open Connectors,
+   connect Tavily and sign in to your Tavily account. In Settings > Capabilities, turn on "Code execution and file creation". On the Tavily
    connector, set `tavily_search` to "Always allow" so the run isn't interrupted.
 4. **Rehearse once** a few minutes before going on: run the whole script below. Repeated searches come back
    faster, and you see today's real answer.

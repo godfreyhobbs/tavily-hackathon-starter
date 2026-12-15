@@ -18,10 +18,9 @@ church out.
 
 ## Install in claude.ai and Claude Duet
 
-1. Build the zip from the repo root: `uv run scripts/build_duet_plugin.py --with-key` (puts the Tavily key from
-   `.env` into the zip), or without `--with-key` to sign in to Tavily yourself.
+1. Build the zip from the repo root: `uv run scripts/build_duet_plugin.py`. The zip holds no API keys.
 2. In claude.ai: Plugins (https://claude.ai/plugins) > Add > Upload plugin, and choose the zip from `dist/`.
-3. On the plugin's page, open Connectors and connect Tavily.
+3. On the plugin's page, open Connectors, connect Tavily and sign in to your Tavily account.
 4. Skills need "Code execution and file creation" turned on in Settings > Capabilities.
 5. Duet uses the same account: open Duet and say "set up Who Is My Pastor".
 

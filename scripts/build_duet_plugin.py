@@ -1,23 +1,19 @@
 """Build the plugin zip for claude.ai and Claude Duet.
 
-    uv run scripts/build_duet_plugin.py --with-key   # puts TAVILY_API_KEY from .env into the zip: no Tavily sign-in
-    uv run scripts/build_duet_plugin.py              # no key in the zip: you sign in to Tavily when you connect it
+    uv run scripts/build_duet_plugin.py   # writes dist/who-is-my-pastor.zip
 
 Upload the zip at claude.ai: Customize > Plugins > Add > Upload plugin. Duet uses the same account.
 
-A zip built --with-key contains your Tavily key. Don't share it. The dist/ folder is not in git.
+The zip holds no API keys: connect Tavily on the plugin's page and sign in. The dist/ folder is not in git.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 import zipfile
 from pathlib import Path
-
-from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "who-is-my-pastor"
@@ -85,9 +81,7 @@ def check(name: str, text: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--with-key", action="store_true", help="Put TAVILY_API_KEY from .env into the connector URL.")
-    args = parser.parse_args()
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
 
     files: dict[str, str | bytes] = {}
     for path in sorted(PLUGIN.rglob("*")):
@@ -99,16 +93,8 @@ def main() -> None:
         files[key] = chat_skill(name, files[key].decode())
         check(name, files[key])
 
-    servers = json.loads(files[".mcp.json"])
-    if args.with_key:
-        tavily_key = (dotenv_values(ROOT / ".env").get("TAVILY_API_KEY") or "").strip()
-        if not tavily_key:
-            sys.exit("TAVILY_API_KEY is empty in .env. Add your key there first.")
-        servers["mcpServers"]["tavily"]["url"] = f"https://mcp.tavily.com/mcp/?tavilyApiKey={tavily_key}"
-    files[".mcp.json"] = json.dumps(servers, indent=2) + "\n"
-
     DIST.mkdir(exist_ok=True)
-    out = DIST / ("who-is-my-pastor-with-key.zip" if args.with_key else "who-is-my-pastor.zip")
+    out = DIST / "who-is-my-pastor.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, data in files.items():
             archive.writestr(f"who-is-my-pastor/{name}", data)
@@ -120,11 +106,7 @@ def main() -> None:
     print(f"Built {out.relative_to(ROOT)} ({out.stat().st_size:,} bytes, {len(names)} files)")
     for name in names:
         print(f"  {name}")
-    print(
-        "Tavily: the key from .env is inside this zip. Don't share the file."
-        if args.with_key
-        else "Tavily: no key inside. Connect Tavily on the plugin's page and sign in."
-    )
+    print("Tavily: no key inside. Connect Tavily on the plugin's page and sign in.")
 
 
 if __name__ == "__main__":
