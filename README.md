@@ -1,6 +1,6 @@
 # Who Is My Pastor (Build Day project)
 
-<img src="plugins/who-is-my-pastor/logo.png" alt="Who Is My Pastor icon" width="128">
+<img src="plugins/who-is-my-pastor/.claude-plugin/icon.png" alt="Who Is My Pastor icon" width="128">
 
 Ask Claude "who is my pastor?" and get who is preaching this Sunday at your favorite churches and at churches near
 your ZIP code, found with Tavily. A confirmed name comes with a dated link to the post that names the speaker. When

@@ -1,7 +1,6 @@
 ---
 name: who-is-my-pastor
 description: Who is preaching this Sunday at the user's churches and churches near their ZIP: a confirmed name with a dated link, or a labeled guess. Use for "who is my pastor" or "who is preaching this Sunday".
-allowed-tools: mcp__tavily__tavily_search mcp__tavily__tavily_extract mcp__plugin_who-is-my-pastor_tavily__tavily_search mcp__plugin_who-is-my-pastor_tavily__tavily_extract
 ---
 
 # Who is my pastor
@@ -17,7 +16,8 @@ Never present a pick as confirmed, and always label it.
 ## Tools
 
 Use only `tavily_search` and `tavily_extract` from the Tavily connector: this plugin's or the user's own, they are
-the same server, and your app may prefix the tool names (for example `mcp__tavily__tavily_search`). Don't use other
+the same server, and your app may prefix the tool names (in Claude Code, for example,
+`mcp__plugin_who-is-my-pastor_tavily__tavily_search`). Don't use other
 web tools. If Tavily isn't connected, tell the user to connect the Tavily connector (sign in with a free Tavily
 account when prompted) and stop. Never answer from memory: speakers change every week.
 

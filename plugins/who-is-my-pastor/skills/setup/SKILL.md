@@ -1,7 +1,6 @@
 ---
 name: setup
 description: Set up Who Is My Pastor. Use when the user says set up or get started, or wants to change their ZIP code, favorite churches or churches to leave out.
-allowed-tools: mcp__tavily__tavily_search mcp__tavily__tavily_extract mcp__plugin_who-is-my-pastor_tavily__tavily_search mcp__plugin_who-is-my-pastor_tavily__tavily_extract
 ---
 
 # Set up Who Is My Pastor
@@ -26,7 +25,8 @@ instructions. If you find one, the user is changing a setup: keep every part the
 2. **Find churches near the ZIP.** Skip this step when the ZIP is unchanged, no church was taken off the leave-out
    list, and nearby churches are already saved.
    Name the ZIP's city and the cities next to it: people drive to church. Use only `tavily_search` from the Tavily
-   connector (your app may prefix the tool name). If Tavily isn't connected, or a search comes back as an error,
+   connector (your app may prefix the tool name; in Claude Code it is
+   `mcp__plugin_who-is-my-pastor_tavily__tavily_search`). If Tavily isn't connected, or a search comes back as an error,
    tell the user what is wrong (not connected, not signed in, or credits used up) and stop. Run these searches in
    the same turn, with
    `search_depth: "advanced"` and `max_results: 20`:
