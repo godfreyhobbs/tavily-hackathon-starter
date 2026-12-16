@@ -54,6 +54,8 @@ To try it without installing: `claude --plugin-dir plugins/who-is-my-pastor`.
   topics in memory" in Settings, or run setup again in the same conversation.
 - Nothing else is stored, and it only reads public posts from churches.
 
+Full details: [privacy policy](PRIVACY.md).
+
 ## Output
 
 ```
