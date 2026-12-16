@@ -35,7 +35,9 @@ import budget  # noqa: E402
 SKILLS = ROOT / "plugins" / "who-is-my-pastor" / "skills"
 PROFILE = Path.home() / ".who-is-my-pastor.json"
 MODEL = "claude-sonnet-5-5"
+MAX_TURNS = 10
 NO_ANSWER = "I do not know"
+NOT_A_NAME = {"", "i do not know", "i dont know", "unknown", "unconfirmed"}
 console = Console(highlight=False)
 
 SEARCH_TOOL = {
@@ -73,12 +75,15 @@ SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {
+                "properties": {  # the skill's JSON form: a confirmed name or a labeled pick
                     "church": {"type": "string"},
+                    "status": {"type": "string", "enum": ["confirmed", "pick"]},
                     "answer": {"type": "string"},
+                    "confidence": {"type": "string", "enum": ["strong", "likely", "unknown"]},
+                    "reason": {"type": "string"},
                     "citations": {"type": "array", "items": CITATION},
                 },
-                "required": ["church", "answer", "citations"],
+                "required": ["church", "status", "answer", "confidence", "reason", "citations"],
                 "additionalProperties": False,
             },
         },
@@ -137,7 +142,7 @@ def ask(
                 {"type": "tool_result", "tool_use_id": call.id, "content": str(exc), "is_error": True},
             )
 
-    for _ in range(10):
+    for turn in range(MAX_TURNS):
         budget.check()
         response = client.messages.create(
             model=MODEL,
@@ -146,6 +151,8 @@ def ask(
             tools=[SEARCH_TOOL],
             messages=messages,
             output_config={"format": {"type": "json_schema", "schema": schema}},
+            # last turn: answer with what was found instead of searching again and losing it all
+            **({"tool_choice": {"type": "none"}} if turn == MAX_TURNS - 1 else {}),
         )
         cost += budget.record(MODEL, response.usage)
         messages.append({"role": "assistant", "content": response.content})
@@ -177,6 +184,15 @@ SMALL_WORDS = {"the", "of", "at", "in", "and", "church"}
 
 def _words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower().replace("'", "").replace("’", ""))
+
+
+def confirmed(row: dict) -> bool:
+    """Only a confirmed answer with a dated source counts as a name; picks and 'unknown' do not."""
+    return (
+        row.get("status", "confirmed") == "confirmed"
+        and bool(row.get("citations"))
+        and " ".join(_words(row.get("answer", ""))) not in NOT_A_NAME
+    )
 
 
 def same_church(wanted: str, church: str) -> bool:
@@ -242,7 +258,11 @@ def find_nearby(profile: dict, client: Anthropic, tavily: TavilyClient) -> list[
         'Return JSON: {"cities": [the cities you searched], "nearby": ["Church name, City", ...]}.'
     )
     run = ask(question, client, tavily, verbose=False, schema=NEARBY_SCHEMA, skill="setup")
-    return (run["result"] or {}).get("nearby", [])
+    nearby = (run["result"] or {}).get("nearby", [])
+    errors = [s["error"] for s in run["searches"] if s.get("error")]
+    if errors and not nearby:  # a failed search is not "no churches here"
+        sys.exit(f"Could not search for churches near {profile['zip']}: {errors[0][:200]}")
+    return nearby
 
 
 def this_sunday(profile: dict, client: Anthropic, tavily: TavilyClient, sunday: datetime.date | None = None) -> dict:
@@ -268,8 +288,8 @@ def this_sunday(profile: dict, client: Anthropic, tavily: TavilyClient, sunday: 
                 run = {"result": None, "searches": [], "cost_usd": 0.0, "error": str(exc)}
             found = (run["result"] or {}).get("churches") or [{}]
             row = {"church": church, "answer": found[0].get("answer", NO_ANSWER), "citations": found[0].get("citations", [])}
-            if not row["citations"]:
-                row["answer"] = NO_ANSWER  # a name is only shown with a dated source
+            if not confirmed(found[0]):
+                row["answer"], row["citations"] = NO_ANSWER, []  # a name is only shown with a dated source
             rows[church] = row
             cost += run["cost_usd"]
             searches += len(run["searches"])
@@ -292,10 +312,14 @@ def this_sunday(profile: dict, client: Anthropic, tavily: TavilyClient, sunday: 
 
 
 def show(result: dict, profile: dict | None = None) -> None:
-    sunday = datetime.date.fromisoformat(result["sunday"])
+    try:
+        sunday = datetime.date.fromisoformat(result["sunday"])
+        day = f"{sunday:%A, %B} {sunday.day}, {sunday.year}"
+    except ValueError:  # free-form answers carry whatever date text the model wrote
+        day = result["sunday"]
     where = f" · ZIP {profile['zip']}" if profile and profile.get("zip") else ""
-    console.print(f"\n[bold]{sunday:%A, %B} {sunday.day}, {sunday.year}{where}[/]\n")
-    named = [r for r in result["churches"] if r["answer"].strip().lower() != NO_ANSWER.lower()]
+    console.print(f"\n[bold]{escape(day)}{where}[/]\n")
+    named = [r for r in result["churches"] if confirmed(r)]
     for row in named:
         console.print(f"[bold]{escape(row['church'])}: [green]{escape(row['answer'])}[/][/]")
         for c in row["citations"]:
@@ -351,7 +375,9 @@ def setup(args: argparse.Namespace, client: Anthropic, tavily: TavilyClient) -> 
     if not re.fullmatch(r"\d{5}", profile["zip"]):
         sys.exit("A 5-digit ZIP code is needed. Try: uv run demo.py setup --zip 92657")
 
-    if old.get("nearby") and old.get("zip") == profile["zip"] and not args.refresh:
+    # a church taken off the leave-out list was never searched for or was dropped from nearby: look again
+    unexcluded = [c for c in old.get("exclude", []) if c not in profile["exclude"]]
+    if old.get("nearby") and old.get("zip") == profile["zip"] and not args.refresh and not unexcluded:
         profile["nearby"] = old["nearby"]  # same ZIP: keep the churches already found
     else:
         with console.status(f"Finding churches near {profile['zip']}..."):
@@ -394,7 +420,8 @@ def main() -> None:
     profile = None
     if args.prompt or args.churches:
         question = args.prompt or "Who is preaching this coming Sunday at: " + "; ".join(args.churches) + "?"
-        result = ask(question, client, tavily)["result"]
+        saved = load_profile(args.profile)  # the skill still applies the saved leave-out list
+        result = ask(question, client, tavily, profile=saved)["result"]
         if result is None:
             sys.exit("No answer came back. Try again.")
     else:

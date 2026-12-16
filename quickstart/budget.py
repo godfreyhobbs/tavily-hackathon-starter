@@ -63,7 +63,9 @@ def record(model: str, usage) -> float:
     """Call after each response. Returns this call's cost in USD."""
     amount = cost(model, usage)
     with _lock:
-        tmp = LEDGER.with_suffix(".tmp")  # write, then swap in: a second process never reads a half-written file
+        # write, then swap in: a second process never reads a half-written file. One temp file per process, so
+        # two processes never move each other's file away.
+        tmp = LEDGER.with_name(f"{LEDGER.stem}.{os.getpid()}.tmp")
         tmp.write_text(json.dumps({"spent_usd": round(spent() + amount, 6)}))
         os.replace(tmp, LEDGER)
     return amount

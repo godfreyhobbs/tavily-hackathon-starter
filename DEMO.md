@@ -12,7 +12,7 @@ dated link to the church's own announcement. Claude does the reasoning, Tavily d
    no API keys.
 3. **Install it:** claude.ai > Plugins (https://claude.ai/plugins) > Add > Upload plugin. On the plugin's page open Connectors,
    connect Tavily and sign in to your Tavily account. In Settings > Capabilities, turn on "Code execution and file creation". On the Tavily
-   connector, set `tavily_search` to "Always allow" so the run isn't interrupted.
+   connector, set `tavily_search` and `tavily_extract` to "Always allow" so the run isn't interrupted.
 4. **Rehearse once** a few minutes before going on: run the whole script below. Repeated searches come back
    faster, and you see today's real answer.
 

@@ -3,8 +3,9 @@
 <img src="plugins/who-is-my-pastor/logo.png" alt="Who Is My Pastor icon" width="128">
 
 Ask Claude "who is my pastor?" and get who is preaching this Sunday at your favorite churches and at churches near
-your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search; when
-a church hasn't announced anyone, it says "I do not know".
+your ZIP code, found with Tavily. A confirmed name comes with a dated link to the post that names the speaker. When
+nothing is posted yet, you get a labeled pick (strong, likely or unknown) based on the church's own pattern: its
+sermon series, who preached the last few Sundays, and who preached the same holiday in past years.
 
 **Claude Duet**
 ![claude-duet.png](assets/claude-duet.png)
@@ -35,18 +36,24 @@ In Claude Code, the setup command is `/who-is-my-pastor:setup`. Install steps fo
 
 ## Tavily APIs used
 
-**Every lookup is Tavily Search.** The plugin calls it as `tavily_search` through the Tavily MCP server; `demo.py` and
-the evals call `TavilyClient.search()` from the Python SDK. Extract, Map, Crawl and Research are not used.
+**Tavily Search and Extract.** The plugin calls them as `tavily_search` and `tavily_extract` through the Tavily MCP
+server; `demo.py` and the evals call only `TavilyClient.search()` from the Python SDK. Map, Crawl and Research are not
+used.
 
-| Job | Tavily Search settings |
+| Job | Tavily settings |
 |---|---|
 | Find churches near a ZIP | `search_depth: "advanced"`, `max_results: 20` |
 | Check the church's own site for that Sunday | `search_depth: "advanced"`, `max_results: 5`, `include_domains`: the church's site |
 | Find last week's social posts | `search_depth: "advanced"`, `max_results: 10`, `include_domains`: Facebook, Instagram, YouTube, and **`start_date`**: that Sunday minus 7 days |
+| Check the lead pastor's own accounts | the social search again with `max_results: 5` and the lead pastor's name in the query |
 | Confirm a name that has no date | the social search again with `max_results: 5` and the person's name in the query |
+| Read each page before citing it | `tavily_extract`, several URLs in one call |
 | Find the message after that Sunday has passed | `max_results: 5`, `include_domains`: YouTube, `start_date`: that Sunday |
+| Pick: the current sermon series | `search_depth: "advanced"`, `max_results: 10`, `include_domains`: the church's site and YouTube |
+| Pick: who preached the last few Sundays | `search_depth: "advanced"`, `max_results: 10`, `include_domains`: the church's site and YouTube, `start_date`: that Sunday minus 28 days |
+| Pick: the same holiday in past years | `search_depth: "advanced"`, `max_results: 5`, one search per year |
 
-**`start_date`** matters most: it brings back the dated copy of a post, and no name is given without a dated source.
+**`start_date`** matters most: it brings back the dated copy of a post, and no name is confirmed without a dated source.
 
 ## License
 
