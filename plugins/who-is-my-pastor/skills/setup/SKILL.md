@@ -42,13 +42,13 @@ user is changing a setup: keep every part they don't mention.
 3. **Save the setup,** and say truthfully where it went.
    The setup has these four parts:
 
-     ```json
+     <example format="json">
      {"zip": "92657", "favorites": ["Example Church, Springfield"], "exclude": ["Other Church"],
       "nearby": ["First Nearby Church, Springfield", "Second Nearby Church, Shelbyville"]}
-     ```
+     </example>
    - If you can save memories, save these four parts under the heading "Who Is My Pastor profile", replacing
      any older one.
-   - If nothing can be saved, show the profile in a code block under that heading and tell the user to paste it
+   - If nothing can be saved, show the profile as plain text under that heading and tell the user to paste it
      into their instructions for Claude. Never say it was saved when it was not.
 4. **Sample run.** Use the `who-is-my-pastor` skill now, for this setup and the coming Sunday, and show its answer.
 5. **Close** with one short line: Ask "who is my pastor?" any time. Say "change my Who Is My Pastor setup" to edit it.
