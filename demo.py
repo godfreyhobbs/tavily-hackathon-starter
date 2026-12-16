@@ -110,7 +110,7 @@ def skill_text(profile: dict | None = None, skill: str = "who-is-my-pastor") -> 
     """A skill's body, followed by the saved setup (the API loop has no file tool to read it with)."""
     body = (SKILLS / skill / "SKILL.md").read_text().split("---", 2)[-1].strip()
     saved = json.dumps(profile) if profile else "none saved yet"
-    return f"{body}\n\n## Who Is My Pastor settings\n\n{saved}"
+    return f"{body}\n\n## Who Is My Pastor profile\n\n{saved}"
 
 
 def ask(

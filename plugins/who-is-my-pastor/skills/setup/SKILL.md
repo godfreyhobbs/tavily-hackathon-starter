@@ -9,9 +9,9 @@ Setup takes one answer from the user and ends with a real run.
 
 ## Setup saved so far
 
-Before asking anything, look for a saved setup: the file `${CLAUDE_PLUGIN_DATA}/profile.json` if you can read files
-and that is a real path, or a block headed "Who Is My Pastor settings" in this conversation, your memory or your
-instructions. If you find one, the user is changing a setup: keep every part they don't mention.
+Before asking anything, look for a saved setup: a block headed "Who Is My Pastor profile", or an older Who Is My
+Pastor block from an earlier version, in this conversation, your memory or your instructions. If you find one, the
+user is changing a setup: keep every part they don't mention.
 
 ## Steps
 
@@ -40,15 +40,15 @@ instructions. If you find one, the user is changing a setup: keep every part the
    that are described as large: they are the ones most people there attend. Leave out favorites (they are already covered) and every church on the
    leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel Orange County".
 3. **Save the setup,** and say truthfully where it went.
-   - If you can write files, write this JSON to `${CLAUDE_PLUGIN_DATA}/profile.json`:
+   The setup has these four parts:
 
      ```json
      {"zip": "92657", "favorites": ["Example Church, Springfield"], "exclude": ["Other Church"],
       "nearby": ["First Nearby Church, Springfield", "Second Nearby Church, Shelbyville"]}
      ```
-   - If that path is not a real folder but you can save memories, save the same four parts under the heading
-     "Who Is My Pastor settings", replacing any older one.
-   - If nothing can be saved, show the settings in a code block under that heading and tell the user to paste it
+   - If you can save memories, save these four parts under the heading "Who Is My Pastor profile", replacing
+     any older one.
+   - If nothing can be saved, show the profile in a code block under that heading and tell the user to paste it
      into their instructions for Claude. Never say it was saved when it was not.
 4. **Sample run.** Use the `who-is-my-pastor` skill now, for this setup and the coming Sunday, and show its answer.
 5. **Close** with one short line: Ask "who is my pastor?" any time. Say "change my Who Is My Pastor setup" to edit it.

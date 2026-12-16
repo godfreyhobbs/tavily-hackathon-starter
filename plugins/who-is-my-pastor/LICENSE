@@ -6,13 +6,13 @@ scripts/build_duet_plugin.py and .claude-plugin/marketplace.json.
 
 The Software is proprietary.
 
-You may install and use the Software for your own personal use.
+You may use the Software for your own personal use.
 
 You may not copy, modify, merge, publish, distribute, sublicense, sell, or
 create derivative works of the Software, in whole or in part, without the prior
 written permission of the copyright holder.
 
-The source repository also contains the Tavily Agent Starter, which is not part
+The source repository also contains the Tavily starter code, which is not part
 of the Software and is under the MIT License in the repository's root LICENSE
 file.
 

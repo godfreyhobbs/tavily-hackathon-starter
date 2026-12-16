@@ -31,8 +31,26 @@ Then ask any time:
 Who is my pastor?
 ```
 
-In Claude Code, the setup command is `/who-is-my-pastor:setup`. Install steps for each app are in the
-[plugin README](plugins/who-is-my-pastor/README.md).
+In Claude Code, the setup command is `/who-is-my-pastor:setup`.
+
+### Install in claude.ai and Claude Duet
+
+1. Build the zip from the repo root: `uv run scripts/build_duet_plugin.py`. The zip holds no API keys.
+2. In claude.ai: Plugins (https://claude.ai/plugins) > Add > Upload plugin, and choose the zip from `dist/`.
+3. On the plugin's page, open Connectors, connect Tavily and sign in to your Tavily account.
+4. Skills need "Code execution and file creation" turned on in Settings > Capabilities.
+5. Duet uses the same account: open Duet and say "set up Who Is My Pastor".
+
+### Install in Claude Code
+
+```
+/plugin marketplace add ./
+/plugin install who-is-my-pastor@who-is-my-pastor
+/mcp                      (choose tavily, sign in once)
+/who-is-my-pastor:setup
+```
+
+To try it without installing: `claude --plugin-dir plugins/who-is-my-pastor`.
 
 ## Tavily APIs used
 
