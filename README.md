@@ -7,7 +7,6 @@ your ZIP code. A confirmed name comes with a dated link to the post that names t
 yet, you get a labeled pick (strong, likely or unknown) based on the church's own pattern.
 
 - **Plugin:** [`plugins/who-is-my-pastor/`](plugins/who-is-my-pastor/README.md)
-- **Set up and install:** [SETUP.md](SETUP.md)
 - **How it works, demo and evals:** [BACKGROUND.md](BACKGROUND.md)
 - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
