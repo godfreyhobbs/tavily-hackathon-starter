@@ -34,7 +34,7 @@ church out.
   turn on memory for sensitive topics in Claude, or run setup again in the same conversation.
 - Nothing else is stored, and it only reads public posts from churches.
 
-Full details: [privacy policy](PRIVACY.md).
+Full details: the privacy policy linked on this plugin's listing.
 
 ## Output
 
