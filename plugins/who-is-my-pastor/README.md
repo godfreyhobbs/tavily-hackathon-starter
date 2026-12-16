@@ -27,9 +27,8 @@ church out.
 
 ## What it uses and keeps
 
-- **Tavily:** every lookup is a Tavily search or a Tavily page read (extract). The search text (church names,
-  your city) and the pages it opens go to Tavily ([Tavily's privacy policy](https://www.tavily.com/privacy)).
-  Churches with nothing posted yet take extra searches, to build their pick.
+- **Tavily:** the search text (church names, your city) and the pages it opens go to Tavily
+  ([Tavily's privacy policy](https://www.tavily.com/privacy)).
 - **Your setup:** ZIP code and church lists, kept in Claude's memory. If memory declines to keep church names,
   turn on memory for sensitive topics in Claude, or run setup again in the same conversation.
 - Nothing else is stored, and it only reads public posts from churches.
