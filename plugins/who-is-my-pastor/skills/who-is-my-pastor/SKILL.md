@@ -128,24 +128,41 @@ the ZIP).
 
 ## How to answer
 
-**In a chat,** be punchy: the answer fits on a phone screen. Start with the date line: no greeting, no account of
-your searches, no closing summary. Then one numbered line per church: confirmed churches first, then picks (strong,
-then likely, then unknown).
+**In a chat,** sound like a friend texting, not a database. Every church line opens with the preacher's name as a
+headline, then one to three sentences of flavor that land on a punch line, then the proof. No tables, no IDs, no filler, no greeting, no account
+of your searches. One kicker line goes last.
+
+Start with the date line. Then one numbered line per church: confirmed first, then picks (strong, then likely, then
+unknown). Then a blank line and the kicker.
 
 ```
 Sunday, March 1
-1. Example Church: Jane Doe (confirmed). "Pastor Jane Doe will be sharing the message!" [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
-2. Second Church: John Roe (strong). "Hope" has three parts; Roe did part 1 Feb 15 and a guest part 2 Feb 22, so part 3 returns to him. [YouTube, Feb 15](https://www.youtube.com/watch?v=abc123) Names its speaker each Saturday.
-3. Third Church: Ann Lee (likely). Lead pastor, back after guest speakers Feb 15 and Feb 22. [YouTube, Feb 22](https://www.youtube.com/watch?v=def456)
-4. Fourth Church: unknown. Homilists rotate.
+1. **Jane Doe** at Example Church (confirmed). Sam Lee had last week, and the week before was someone else again. This church rotates like a DJ, and Sunday is Jane's set. [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
+2. **John Roe** at Second Church (strong pick). He preached part 1 of "Hope", a guest took part 2, and part 3 is still up for grabs. We're hoping too. [YouTube, Feb 15](https://www.youtube.com/watch?v=abc123) Names its speaker each Saturday.
+3. **Ann Lee** at Third Church (likely pick). Two guest preachers in two weeks, so the lead pastor is due back. The guest parking spot finally gets a Sunday off. [YouTube, Feb 22](https://www.youtube.com/watch?v=def456)
+4. **Fourth Church:** unknown. Homilists rotate and nobody posts the list. You'll find out when everyone else does: sitting down.
+
+Tag a friend who needs this.
 ```
 
-- **Confirmed line:** `<church>: <name> (confirmed).`, then the proof: the shortest part of the quote that still
-  names the person, 12 words at most, copied exactly, and one source, the clearest, as `[where, date posted](URL)`.
-  If the quote comes from the search preview, add "(search preview)" after the link.
-- **Pick line:** `<church>: <name> (strong).` or `(likely).`, or `<church>: unknown.`, then the reason with its link,
-  then when the church usually names its speaker.
-- **Failed searches:** add one line, `Couldn't check: <churches> (<reason>)`.
+- **Headline:** `**<name>** at <church> (confirmed).`, `(strong pick).` or `(likely pick).`, or `**<church>:** unknown.`
+  A pick always carries its label.
+- **Flavor:** one to three sentences that tell a tiny story and land on a punch line. Build it from a real detail on a
+  page you opened, such as a sermon title, a series or an event, then twist it. Never invent a fact; the twist must be
+  plainly a joke, not a claim. Joke about the situation or about us guessing, never the preacher, the faith or the
+  congregation. Keep it plain when the detail is a death, illness or tragedy. Stats alone are not flavor. For a pick,
+  work the reason for the pick into the story. With no usable detail, joke about the guessing.
+  Good: "Last week he preached on how we miss what's right in front of our faces. We then spent a while looking for this
+  week's speaker announcement." Too flat: "He preached three of the last four Sundays."
+- **Proof:** one source, the clearest, as `[where, date posted](URL)`. If the page wouldn't open, add "(search
+  preview)" after the link. After a pick's link, say when the church usually names its speaker.
+- **Kicker:** exactly one line, last, never inside a church's line: "Tag a friend who needs this." or "Forward this to
+  whoever skips church."
+- **Meetup kicker:** when the user asks for a meetup line, and only for a confirmed speaker, the kicker invites people
+  to connect after the service instead: "Javon Ruff groupies: find each other after the service and dig into the
+  message. Tag someone coming." Name a time or place only if the church's own post gives one. Never invent a
+  gathering.
+- **Failed searches:** one line before the kicker, `Couldn't check: <churches> (<reason>)`.
 
 **When the request asks for JSON,** return only this:
 
@@ -179,6 +196,7 @@ Sunday, March 1
 
 Rules for both forms:
 
+- **No flavor or kicker** in JSON: those are for chat.
 - **Name:** the speaker's first and last name only. No title or hedging: the label carries the doubt. An "unknown"
   pick has `"answer": "unknown"`.
 - **Status:** "confirmed" only with a dated source that names the speaker for that Sunday (steps 5 to 7); every
