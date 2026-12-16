@@ -39,10 +39,13 @@ Full details: the privacy policy linked on this plugin's listing.
 
 ```
 Sunday, March 1
-1. Example Church: Jane Doe (confirmed). "Pastor Jane Doe will be sharing the message!" [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
-2. Second Church: John Roe (strong). "Hope" has three parts; Roe did part 1 Feb 15 and a guest part 2 Feb 22, so part 3 returns to him. [YouTube, Feb 15](https://www.youtube.com/watch?v=abc123) Names its speaker each Saturday.
-3. Third Church: Ann Lee (likely). Lead pastor, back after guest speakers Feb 15 and Feb 22. [YouTube, Feb 22](https://www.youtube.com/watch?v=def456)
-4. Fourth Church: unknown. Homilists rotate.
+1. **Jane Doe** at Example Church (confirmed). Last week: Sam Lee. This church rotates like a DJ. [Facebook, Feb 26](https://www.facebook.com/examplechurch/posts/123)
+2. **John Roe** at Second Church (strong pick). Part 3 of "Hope", and he preached part 1. [YouTube, Feb 15](https://www.youtube.com/watch?v=abc123) Names its speaker each Saturday.
+3. **Ann Lee** at Third Church (likely pick). Lead pastor, back after two guest Sundays. [YouTube, Feb 22](https://www.youtube.com/watch?v=def456)
+4. **Fourth Church:** unknown. Homilists rotate.
+
+Tag a friend who needs this.
 ```
 
-Confirmed churches come first, then picks.
+Confirmed churches come first, then picks. Ask for a meetup line to get an invite to connect with other believers
+after the service, for churches with a confirmed speaker.
