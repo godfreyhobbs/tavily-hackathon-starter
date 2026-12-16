@@ -2,7 +2,7 @@
   "name": "who-is-my-pastor",
   "displayName": "Who Is My Pastor",
   "version": "0.2.0",
-  "description": "Who is preaching this Sunday at your favorite churches and at churches near your ZIP code. Every name comes with a dated link to the church's own announcement, found with Tavily search. After installing, say: set up Who Is My Pastor.",
+  "description": "Who is preaching this Sunday at your favorite churches and at churches near your ZIP code, found with Tavily search. A confirmed name comes with a dated link to the post that names the speaker. When nothing is posted yet, you get a labeled pick based on the church's own pattern. After installing, say: set up Who Is My Pastor.",
   "author": {
     "name": "Who Is My Pastor"
   },
