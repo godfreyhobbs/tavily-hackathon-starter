@@ -19,33 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "who-is-my-pastor"
 DIST = ROOT / "dist"
 
-# Claude Code reads and writes a setup file; chat apps keep the setup in memory. (old text, new text) per skill.
-CHAT_EDITS = {
-    "setup": [
-        (
-            "look for a saved setup: the file `${CLAUDE_PLUGIN_DATA}/profile.json` if you can read files\n"
-            "and that is a real path, or a block headed",
-            "look for a saved setup: a block headed",
-        ),
-        (
-            "   - If you can write files, write this JSON to `${CLAUDE_PLUGIN_DATA}/profile.json`:\n",
-            "   The setup has these four parts:\n",
-        ),
-        (
-            "   - If that path is not a real folder but you can save memories, save the same four parts",
-            "   - If you can save memories, save these four parts",
-        ),
-    ],
-    "who-is-my-pastor": [
-        (
-            "2. The setup file `${CLAUDE_PLUGIN_DATA}/profile.json`, if you can read files and that is a real path.\n"
-            '3. A block headed "Who Is My Pastor settings" in this conversation, your memory or your instructions.\n'
-            "4. Nothing found:",
-            '2. A block headed "Who Is My Pastor settings" in this conversation, your memory or your instructions.\n'
-            "3. Nothing found:",
-        ),
-    ],
-}
+# (old text, new text) per skill for chat apps. None now: the skills keep the setup in memory everywhere.
+CHAT_EDITS: dict[str, list[tuple[str, str]]] = {"setup": [], "who-is-my-pastor": []}
 
 
 def chat_skill(name: str, text: str) -> str:

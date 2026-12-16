@@ -31,9 +31,9 @@ Find the setup in this order and use the first you find:
 
 1. Churches or a place named in the request itself: answer for those. Still read the leave-out list from a saved
    setup if there is one, but don't start setup if there is none.
-2. The setup file `${CLAUDE_PLUGIN_DATA}/profile.json`, if you can read files and that is a real path.
-3. A block headed "Who Is My Pastor settings" in this conversation, your memory or your instructions.
-4. Nothing found: use the `setup` skill of this plugin first. If nobody is there to answer, say that setup is
+2. A block headed "Who Is My Pastor profile", or an older Who Is My Pastor block from an earlier version, in this
+   conversation, your memory or your instructions.
+3. Nothing found: use the `setup` skill of this plugin first. If nobody is there to answer, say that setup is
    needed and that the user can say "set up Who Is My Pastor".
 
 A setup has four parts: `zip`, `favorites`, `exclude` (churches to leave out) and `nearby` (churches found near
@@ -52,7 +52,7 @@ the ZIP).
    Drop every church on the leave-out list, matching loosely: "Free Chapel" also removes "Free Chapel Orange
    County". The one exception is a church the user names in this request: answer for it.
 3. **Search each church: three searches. Run the searches for all churches in the same turn.** Use exactly these
-   settings, with `search_depth: "advanced"`. Small changes return different posts.
+   search options, with `search_depth: "advanced"`. Small changes return different posts.
    - **The church's own site, with the date.** `query`: `<church name> message <Month D, YYYY>`, with
      `max_results: 5` and `include_domains` set to the church's website (for example `["examplechurch.org"]`). Sermon and event pages
      print the date next to the speaker. If you don't know the website, leave `include_domains` out and add the
