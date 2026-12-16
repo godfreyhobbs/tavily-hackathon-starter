@@ -25,7 +25,10 @@ from rich.markup import escape
 from rich.panel import Panel
 from tavily import TavilyClient
 
-import budget
+try:
+    import budget
+except ModuleNotFoundError:  # imported as quickstart.claude from the repo root
+    from quickstart import budget
 
 DEFAULT_MODEL = "claude-sonnet-5-5"  # Fallback: "claude-opus-5-5"
 DEFAULT_QUESTION = "What does PANW do?"

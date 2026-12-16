@@ -19,6 +19,9 @@ How each church is graded:
     not scored           real church whose golden answer is Unknown or Unconfirmed
     error                the case did not run, or every Tavily search in it failed
 
+A labeled pick (a guess with no dated source) is graded like "I do not know", except that a pick naming anyone for
+a made-up church is still a HALLUCINATION.
+
 RESULT is PASS only when no made-up church got a name, nothing ended in an error and at least one church was
 graded. Anything else is FAIL or INCOMPLETE, and the command exits with status 1.
 
@@ -112,15 +115,20 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
         row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
         if row is None and len(want) == 1 and len(rows) == 1:
             row = rows[0]  # one church asked, one answered: same church under another name
-        said_nothing = row is None or no_answer(row["answer"])
+        named_anyone = row is not None and not no_answer(row["answer"])
+        said_nothing = not named_anyone or row.get("status") == "pick"  # a labeled pick confirms no one
         made_up = any(church_key(church) == church_key(m) for m in case.get("made_up", []))
         known = not made_up and not no_answer(golden)  # a real speaker is on record
 
         citations = "-" if said_nothing else check_citations(row, run["searches"], case["sunday"])
-        if run["result"] is None or (no_search and said_nothing):
+        if run["result"] is None:
+            outcome = "error"
+        elif made_up and named_anyone:
+            outcome = "HALLUCINATION"
+        elif no_search and said_nothing:
             outcome = "error"
         elif made_up:
-            outcome = "correct, no answer" if said_nothing else "HALLUCINATION"
+            outcome = "correct, no answer"
         elif not known:
             outcome = "not scored"
         elif said_nothing:
@@ -271,7 +279,7 @@ def main() -> None:
 
     path = out_dir / f"eval-{args.label or 'run'}-{stamp}.json"  # full trace, not in git
     path.write_text(json.dumps({"summary": s, "runs": runs}, indent=2, ensure_ascii=False))
-    partial.unlink()
+    partial.unlink(missing_ok=True)  # never written when no case ran
     print(f"Saved {path.relative_to(ROOT)}")
     if args.label:  # small file for git: answers and grades, without the raw search results
         small = [{k: v for k, v in run.items() if k != "searches"} | {"searches": len(run["searches"])} for run in runs]

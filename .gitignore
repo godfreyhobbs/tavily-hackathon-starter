@@ -7,6 +7,6 @@ __pycache__/
 .DS_Store
 .claude_spend.json
 evals/runs/
-.claude_spend.tmp
+.claude_spend.*.tmp
 dist/
 .idea/
