@@ -22,7 +22,9 @@ the user's own; they are the same server, and your app may prefix the tool names
 **Fallback: your app's own web search.** Switch to your app's built-in web search and web fetch tools (in Claude
 Code, WebSearch and WebFetch) when any of these is true:
 
-- Tavily isn't connected.
+- You have no Tavily search tool: the connector isn't installed, isn't connected, or offers only a sign-in tool.
+  Don't stop to sign in. If your app lists some tools by name only and loads them when asked, look for Tavily's
+  there and load it before you decide it is missing.
 - A Tavily call comes back as an error instead of results: status 401 (not signed in), 432 (the Tavily credits are
   used up) or 429 (too many requests).
 - The user asks not to use Tavily, or to save Tavily credits.

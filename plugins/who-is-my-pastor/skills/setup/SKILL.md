@@ -26,7 +26,8 @@ user is changing a setup: keep every part they don't mention.
    list, and nearby churches are already saved.
    Name the ZIP's city and the cities next to it: people drive to church. Search with `tavily_search` from the
    Tavily connector (your app may prefix the tool name; in Claude Code it is
-   `mcp__plugin_who-is-my-pastor_tavily__tavily_search`). If Tavily isn't connected, a search comes back as an error
+   `mcp__plugin_who-is-my-pastor_tavily__tavily_search`). If you have no Tavily search tool (the connector isn't
+   installed, isn't connected, or offers only a sign-in tool; don't stop to sign in), a search comes back as an error
    (not signed in, credits used up, too many requests) or the user asks not to use Tavily, switch to your app's
    built-in web search for the rest of setup, with the same query text and without the Tavily-only options, and
    run the failed searches again with it. Tell the user in one short line. If no web search works either, tell the

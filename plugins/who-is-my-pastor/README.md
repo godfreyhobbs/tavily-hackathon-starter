@@ -29,7 +29,7 @@ church out.
 
 - **Tavily:** the search text (church names, your city) and the pages it opens go to Tavily
   ([Tavily's privacy policy](https://www.tavily.com/privacy)).
-- **No Tavily credits?** If Tavily isn't connected, is out of credits or is busy, it switches to Claude's own web
+- **No Tavily?** If the Tavily connector isn't installed or connected, is out of credits or is busy, it switches to Claude's own web
   search and says so in the answer. You can also ask it to skip Tavily. The same search text and pages then go
   through Claude's web search, under Anthropic's privacy policy.
 - **Your setup:** ZIP code and church lists, kept in Claude's memory. If memory declines to keep church names,

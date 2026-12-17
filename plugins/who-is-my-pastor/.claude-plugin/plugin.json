@@ -2,7 +2,7 @@
   "name": "who-is-my-pastor",
   "displayName": "Who Is My Pastor",
   "version": "1.0.8",
-  "description": "Who is preaching this Sunday at your favorite churches and at churches near your ZIP code, found with Tavily search, or Claude's own web search when Tavily is out of credits. A confirmed name comes with a dated link to the post that names the speaker. When nothing is posted yet, you get a labeled pick based on the church's own pattern. To start, say: set up Who Is My Pastor.",
+  "description": "Who is preaching this Sunday at your favorite churches and at churches near your ZIP code, found with Tavily search, or Claude's own web search when Tavily isn't connected or is out of credits. A confirmed name comes with a dated link to the post that names the speaker. When nothing is posted yet, you get a labeled pick based on the church's own pattern. To start, say: set up Who Is My Pastor.",
   "author": {
     "name": "Godfrey Hobbs"
   },

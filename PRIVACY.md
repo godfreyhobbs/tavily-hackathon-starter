@@ -21,7 +21,7 @@ The profile stays in Claude's memory until you change or delete it.
 - **Tavily** (the plugin's only connector): the text of each search, such as church names, city names, pastor
   names and dates, and the addresses of the public pages it opens. [Tavily's privacy policy](https://www.tavily.com/privacy)
   covers what Tavily does with them.
-- **Claude's web search** (the fallback, used when Tavily isn't connected, is out of credits or is busy, or when
+- **Claude's web search** (the fallback, used when Tavily isn't installed or connected, is out of credits or is busy, or when
   you ask to skip Tavily): the same search text and page addresses go through Claude's own web search and web fetch
   tools instead, handled under Anthropic's privacy policy.
 - **Anthropic:** the plugin runs inside Claude, so your conversation, including your profile and answers, is handled
