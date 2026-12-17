@@ -1,7 +1,7 @@
 # Who Is My Pastor
 
 Who is preaching this Sunday at your favorite churches and at churches near your ZIP code? You get one line per
-church, found with Tavily search:
+church, found with Tavily search, or with Claude's own web search when Tavily isn't available:
 
 - **Confirmed:** a dated post from the church's site or accounts, or the lead pastor's own accounts, names the
   speaker for that Sunday. You get a short quote and the dated link.
@@ -29,6 +29,9 @@ church out.
 
 - **Tavily:** the search text (church names, your city) and the pages it opens go to Tavily
   ([Tavily's privacy policy](https://www.tavily.com/privacy)).
+- **No Tavily credits?** If Tavily isn't connected, is out of credits or is busy, it switches to Claude's own web
+  search and says so in the answer. You can also ask it to skip Tavily. The same search text and pages then go
+  through Claude's web search, under Anthropic's privacy policy.
 - **Your setup:** ZIP code and church lists, kept in Claude's memory. If memory declines to keep church names,
   turn on memory for sensitive topics in Claude, or run setup again in the same conversation.
 - Nothing else is stored, and it only reads public posts from churches.

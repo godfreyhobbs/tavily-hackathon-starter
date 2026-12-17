@@ -15,15 +15,34 @@ Never present a pick as confirmed, and always label it.
 
 ## Tools
 
-Use only `tavily_search` and `tavily_extract` from the Tavily connector: this plugin's or the user's own, they are
-the same server, and your app may prefix the tool names (in Claude Code, for example,
-`mcp__plugin_who-is-my-pastor_tavily__tavily_search`). Don't use other
-web tools. If Tavily isn't connected, tell the user to connect the Tavily connector (sign in with a free Tavily
-account when prompted) and stop. Never answer from memory: speakers change every week.
+Search with Tavily first: `tavily_search` and `tavily_extract` from the Tavily connector. It may be this plugin's or
+the user's own; they are the same server, and your app may prefix the tool names (in Claude Code, for example,
+`mcp__plugin_who-is-my-pastor_tavily__tavily_search`). Never answer from memory: speakers change every week.
 
-A failed search is not "no announcement". If a search comes back as an error instead of results (status 401: not
-signed in to Tavily; 432: the Tavily credits are used up; 429: too many requests), say which churches could not be
-checked and why. Don't make a pick for them.
+**Fallback: your app's own web search.** Switch to your app's built-in web search and web fetch tools (in Claude
+Code, WebSearch and WebFetch) when any of these is true:
+
+- Tavily isn't connected.
+- A Tavily call comes back as an error instead of results: status 401 (not signed in), 432 (the Tavily credits are
+  used up) or 429 (too many requests).
+- The user asks not to use Tavily, or to save Tavily credits.
+
+Once you switch, use the fallback for the rest of the run and run every failed search again with it. Don't go back
+to Tavily: each retry spends credits the user may not have. With the fallback:
+
+- Keep the same query text. Leave out the Tavily-only options (`search_depth`, `max_results`, `start_date`).
+- For `include_domains`, use the search tool's allowed-domains option if it has one. If it doesn't, add a site
+  filter for each domain to the query.
+- For `start_date`, add the target Sunday's month and year to the query. The dating rules in step 7 still decide
+  what counts.
+- Open pages with the web fetch tool instead of `tavily_extract`, one page per call, under the same rules as step 4.
+
+Use no other web tools: no browser and no other search connectors. If neither Tavily nor a built-in web search
+works, tell the user to connect the Tavily connector (sign in with a free Tavily account when prompted) or to turn
+on web search in their app, and stop.
+
+A failed search is not "no announcement". If a fallback search fails too, say which churches could not be checked
+and why. Don't make a pick for them.
 
 ## The user's setup
 
@@ -163,6 +182,8 @@ Tag a friend who needs this.
   message. Tag someone coming." Name a time or place only if the church's own post gives one. Never invent a
   gathering.
 - **Failed searches:** one line before the kicker, `Couldn't check: <churches> (<reason>)`.
+- **Fallback:** when the run used your app's own web search, one line before the kicker, after any failed-searches
+  line: `Searched with Claude's web search (<reason>).`, for example "Tavily credits used up".
 
 **When the request asks for JSON,** return only this:
 
@@ -207,7 +228,8 @@ Rules for both forms:
   date (`YYYY-MM-DD`) are required. The quote is copied character for character from the opened page and includes
   the person's name. If it comes from the search preview, end `source` with " (search preview)". A pick has
   `"citations": []`.
-- **`note`:** empty, unless churches were left out or the place was unclear.
+- **`note`:** empty, unless churches were left out, the place was unclear or the run used the fallback (the same
+  sentence as in chat).
 
 ## Boundaries
 
