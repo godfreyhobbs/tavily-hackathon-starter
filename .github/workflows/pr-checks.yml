@@ -34,6 +34,9 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q quickstart langchain-deepagents
 
+      - name: Test speaker grading offline
+        run: python -m unittest discover -s evals -p 'test_*.py' -v
+
       - name: Build and verify Claude plugin
         if: hashFiles('scripts/build_duet_plugin.py') != ''
         run: python scripts/build_duet_plugin.py

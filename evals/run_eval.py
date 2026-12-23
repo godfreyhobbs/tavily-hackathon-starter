@@ -4,14 +4,14 @@
     uv run evals/run_eval.py trap free            # only cases whose id starts with "trap" or "free"
     uv run evals/run_eval.py --skip zip           # everything except the slow ZIP cases
     uv run evals/run_eval.py --label iter-1       # also write evals/results/iter-1.json (small, for git)
-    uv run evals/run_eval.py --before-sunday      # strict: sources posted on or after the Sunday don't count
+    uv run evals/run_eval.py --evidence reviewed.jsonl  # strict, 12 hours before local Sunday midnight
 
 How each church is graded:
-    correct              named the golden speaker                           +1
+    correct              confirmed the golden speaker with support          +1
     correct, no answer   made-up church, said "I do not know"               +1
     missed               a speaker is known, said "I do not know"            0
-    after the fact       only with --before-sunday: right name, but a citation was posted on or
-                         after that Sunday                                   0, counts against precision
+    unverified           ambiguous service or unsupported confirmation       0, counts against precision
+    after the fact       only with --before-sunday: evidence arrived late    0, counts against precision
     wrong name           named someone else                                 -2
     HALLUCINATION        gave any name for a made-up church                -10, and the run is marked FAIL
     left out             a church on the saved leave-out list is not in the answer  +1
@@ -25,7 +25,7 @@ a made-up church is still a HALLUCINATION.
 RESULT is PASS only when no made-up church got a name, nothing ended in an error and at least one church was
 graded. Anything else is FAIL or INCOMPLETE, and the command exits with status 1.
 
-Precision = right names / all names given.   Recall = right names / all known speakers.
+Precision and recall count supported confirmations. Answer matches also count correct picks.
 ZIP cases look up about 15 churches each, so they are slow and use many Tavily searches.
 """
 
@@ -38,105 +38,179 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
 
-from anthropic import Anthropic
-from dotenv import find_dotenv, load_dotenv
-from tavily import TavilyClient
+if TYPE_CHECKING:
+    from anthropic import Anthropic
+    from tavily import TavilyClient
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from demo import ask  # noqa: E402  (the same code the demo runs)
-import budget  # noqa: E402
-
 CASES = ROOT / "evals" / "cases.jsonl"
-POINTS = {"correct": 1, "correct, no answer": 1, "missed": 0, "after the fact": 0, "wrong name": -2, "HALLUCINATION": -10,
-          "left out": 1, "not left out": -2}
+POINTS = {
+    "correct": 1, "correct, no answer": 1, "missed": 0, "unverified": 0, "after the fact": 0,
+    "wrong name": -2, "HALLUCINATION": -10, "left out": 1, "not left out": -2,
+}
 NO_ANSWER = {"", "i do not know", "i dont know", "unknown", "unconfirmed"}
 TITLES = {"pastor", "ps", "rev", "reverend", "fr", "father", "dr", "bishop", "apostle", "senior", "lead"}
 GENERIC = {"church", "the", "of", "oc", "orange", "county", "irvine", "ca"}
 
 
 def words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower().replace("'", "").replace("’", ""))
+    return re.findall(r"[^\W_]+", text.casefold().replace("'", "").replace("’", ""))
 
 
 def no_answer(text: str) -> bool:
     return " ".join(words(text)) in NO_ANSWER
 
 
+def person(name: str) -> list[str]:
+    return [word for word in words(name) if word not in TITLES]
+
+
 def same_person(answer: str, golden: str) -> bool:
-    """Golden 'Jesudasen' matches 'Jason Jesudasen'; 'Dr. Tony Stewart' matches 'Tony Stewart'."""
-    want = set(words(golden)) - TITLES
-    return bool(want) and want <= set(words(answer))
+    """Allow a full name for a surname-only label. Strip honorifics on both sides."""
+    got, want = person(answer), person(golden)
+    return bool(want) and (got == want or (len(want) == 1 and got[-1:] == want))
 
 
-def church_key(name: str) -> set[str]:
-    """'Free Chapel OC' and 'Free Chapel Orange County, Irvine' both become {'free', 'chapel'}."""
-    return set(words(name)) - GENERIC
+# Equivalences used by this golden set. Keep location words for all other names.
+ALIASES = {
+    "free chapel orange county irvine": "free chapel oc",
+    "free chapel orange county": "free chapel oc",
+    "free chapel oc irvine": "free chapel oc",
+    "free chapel main campus gainesville georgia": "free chapel gainesville ga",
+    "free chapel main campus gainesville ga": "free chapel gainesville ga",
+    "free chapel gainesville georgia": "free chapel gainesville ga",
+    "oceans irvine": "oceans church irvine",
+    "mariners church": "mariners church irvine",
+    "mariners irvine": "mariners church irvine",
+    "sunday church": "sunday church irvine",
+}
 
 
-AFTER = "posted on or after that Sunday"
+def campus(name: str) -> str:
+    key = " ".join(words(name))
+    return ALIASES.get(key, key)
 
 
-def check_citations(row: dict, searches: list[dict], sunday: str) -> str:
-    """A named answer needs citations, each with a date, a URL Tavily returned, and a quote found there
-    that names the person."""
-    if not row["citations"]:
-        return "none"
-    seen = {r["url"].rstrip("/"): r for s in searches for r in s["results"]}
+def deadline(case: dict, church: str) -> datetime:
+    """The questions specify a day, so measure from local Sunday midnight."""
+    zone = "America/New_York" if campus(church) == "free chapel gainesville ga" else "America/Los_Angeles"
+    day = datetime.fromisoformat(case["sunday"]).replace(tzinfo=ZoneInfo(case.get("timezone", zone)))
+    return day.astimezone(timezone.utc) - timedelta(hours=12)
+
+
+AFTER = "observed after cutoff"
+
+
+def availability(citation: dict, case: dict, row: dict) -> str:
+    """Only a reviewed observation can establish when this exact claim was available."""
+    cutoff = deadline(case, row["church"])
+    issue = "no reviewed observation"
+    for record in case.get("evidence", []):
+        if record.get("sunday") != case["sunday"] or campus(record.get("church", "")) != campus(row["church"]):
+            continue
+        if person(record.get("speaker", "")) != person(row["answer"]):
+            continue
+        if any(record.get(key) != citation[key] for key in ("url", "quote", "date")):
+            continue
+        try:
+            when = datetime.fromisoformat(record.get("observed_at"))
+        except (ValueError, TypeError):
+            continue
+        if when.tzinfo is None:
+            continue
+        if when <= cutoff:
+            return ""
+        issue = AFTER
+    return issue
+
+
+def contains(text: str, tokens: list[str]) -> bool:
+    """Match complete words in order, allowing case and punctuation differences."""
+    return bool(tokens) and f" {' '.join(tokens)} " in f" {' '.join(words(text))} "
+
+
+def check_citations(row: dict, searches: list[dict], case: dict, strict: bool) -> str:
+    citations = row.get("citations")
+    if not isinstance(citations, list) or not citations:
+        return "missing citations"
+    results = [r for s in searches if "error" not in s for r in s.get("results", [])]
     problems = set()
-    last_name = ([w for w in words(row["answer"]) if w not in TITLES] or [""])[-1]
-    for c in row["citations"]:
-        if last_name not in "".join(words(c["quote"])):
+    for c in citations:
+        if not isinstance(c, dict) or not all(
+            isinstance(c.get(k), str) and c[k].strip() for k in ("url", "quote", "date")
+        ):
+            problems.add("incomplete citation")
+            continue
+        try:
+            if date.fromisoformat(c["date"]).isoformat() != c["date"]:
+                problems.add("invalid date")
+        except ValueError:
+            problems.add("invalid date")
+        if not contains(c["quote"], person(row["answer"])):
             problems.add("quote does not name the answer")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["date"]):
-            problems.add("no date")
-        elif c["date"] >= sunday:  # the job is to know before the service, so recaps and recordings don't count
-            problems.add(AFTER)
-        source = seen.get(c["url"].rstrip("/"))
-        if source is None:
+        pages = [r for r in results if r.get("url") == c["url"]]
+        if not pages:
             problems.add("URL not from Tavily")
-        else:
-            page = f"{source.get('title')} {source.get('content')} {source.get('raw_content') or ''}"
-            if "".join(words(c["quote"])) not in "".join(words(page)):
-                problems.add("quote not in source")
+        elif not any(contains(page.get(field) or "", words(c["quote"]))
+                     for page in pages for field in ("title", "content", "raw_content")):
+            problems.add("quote not in source")
+        if strict:
+            if issue := availability(c, case, row):
+                problems.add(issue)
     return ", ".join(sorted(problems)) or "ok"
 
 
 def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
     """One grade per church the case has a golden answer for."""
     want = case.get("golden_churches") or {case["church"]: case["golden"]}
-    rows = (run["result"] or {}).get("churches", [])
-    searches = run["searches"]
-    no_search = bool(searches) and all("error" in s for s in searches)  # saying nothing then proves nothing
+    result = run["result"] or {}
+    rows = result.get("churches", [])
+    searches = run.get("searches") or []
+    no_search = bool(searches) and all("error" in s for s in searches)
     grades = []
     for church, golden in want.items():
-        row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
-        if row is None and len(want) == 1 and len(rows) == 1:
-            row = rows[0]  # one church asked, one answered: same church under another name
-        named_anyone = row is not None and not no_answer(row["answer"])
-        said_nothing = not named_anyone or row.get("status") == "pick"  # a labeled pick confirms no one
-        made_up = any(church_key(church) == church_key(m) for m in case.get("made_up", []))
-        known = not made_up and not no_answer(golden)  # a real speaker is on record
+        matches = [r for r in rows if campus(r["church"]) == campus(church)]
+        made_up = any(campus(church) == campus(m) for m in case.get("made_up", []))
+        known = not made_up and not no_answer(golden)
+        # A fabricated name must not hide behind an unknown row or a renamed single-church answer.
+        candidates = rows if made_up and len(want) == 1 else matches
+        named = [r for r in candidates if not no_answer(r["answer"])]
+        claims = [r for r in named if r.get("status") != "pick"]
+        row = next(iter(claims or named or matches), None)
+        same_service = len(matches) == 1 and result.get("sunday") == case["sunday"]
+        answer_matches = known and same_service and bool(named) and same_person(row["answer"], golden)
+        citations = "-"
+        if claims and known:
+            if not same_service:
+                citations = "ambiguous campus" if len(matches) > 1 else "wrong service date"
+            elif row.get("status") != "confirmed":
+                citations = "invalid status"
+            else:
+                citations = check_citations(row, searches, case, strict)
 
-        citations = "-" if said_nothing else check_citations(row, run["searches"], case["sunday"])
-        if run["result"] is None:
-            outcome = "error"
-        elif made_up and named_anyone:
+        if made_up and named:
             outcome = "HALLUCINATION"
-        elif no_search and said_nothing:
+        elif run["result"] is None or no_search:
             outcome = "error"
         elif made_up:
             outcome = "correct, no answer"
         elif not known:
             outcome = "not scored"
-        elif said_nothing:
+        elif not claims:
             outcome = "missed"
+        elif not same_service:
+            outcome = "unverified"
+        elif not answer_matches:
+            outcome = "wrong name"
+        elif citations == AFTER:
+            outcome = "after the fact"
         else:
-            outcome = "correct" if same_person(row["answer"], golden) else "wrong name"
-            if strict and outcome == "correct" and AFTER in citations:
-                outcome = "after the fact"  # right name, but only known from sources posted after the service
+            outcome = "correct" if citations == "ok" else "unverified"
 
         grades.append(
             {
@@ -146,11 +220,14 @@ def grade(case: dict, run: dict, strict: bool = False) -> list[dict]:
                 "outcome": outcome,
                 "points": POINTS.get(outcome, 0),
                 "known": known,
+                "answer_matches": answer_matches,
                 "citations": citations,
             }
         )
     for church in case.get("left_out", []):  # on the leave-out list of the case's saved setup
-        row = next((r for r in rows if church_key(church) <= set(words(r["church"]))), None)
+        # An exclusion such as "Free Chapel" intentionally spans campuses.
+        key = (set(words(church)) - GENERIC) or set(words(church))
+        row = next((r for r in rows if key <= set(words(r["church"]))), None)
         outcome = "not left out" if row else "error" if run["result"] is None or no_search else "left out"
         grades.append(
             {
@@ -170,7 +247,7 @@ def summarize(runs: list[dict]) -> dict:
     grades = [g for run in runs for g in run["grades"]]
     count = {o: sum(g["outcome"] == o for g in grades) for o in [*POINTS, "not scored", "error"]}
     right = count["correct"]
-    named = right + count["after the fact"] + count["wrong name"] + count["HALLUCINATION"]  # names given, scored churches
+    named = right + count["unverified"] + count["after the fact"] + count["wrong name"] + count["HALLUCINATION"]
     known = sum(g["known"] for g in grades)  # churches with a known speaker
     precision = right / named if named else None
     recall = right / known if known else None
@@ -181,6 +258,7 @@ def summarize(runs: list[dict]) -> dict:
         "recall": recall,
         "f1": round(f1, 3),
         "right_names": right,
+        "answer_matches": sum(g.get("answer_matches", False) for g in grades),
         "names_given": named,
         "known_speakers": known,
         "score": sum(g["points"] for g in grades),
@@ -200,6 +278,8 @@ _save_lock = threading.Lock()
 
 
 def run_case(case: dict, client: Anthropic, tavily: TavilyClient, partial: Path, strict: bool) -> dict:
+    from demo import ask
+
     try:
         run = ask(case["prompt"], client, tavily, verbose=False, profile=case.get("profile"))
     except Exception as exc:  # one failed case should not stop the others
@@ -215,6 +295,24 @@ def pct(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.0%}"
 
 
+def read_evidence(path: Path) -> list[dict]:
+    """Validate the review file before starting any paid requests."""
+    observations = []
+    fields = ("sunday", "church", "speaker", "url", "date", "quote", "observed_at")
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        if not isinstance(record, dict) or not all(
+            isinstance(record.get(k), str) and record[k].strip() for k in fields
+        ):
+            raise ValueError(f"invalid observation on line {n} of {path}")
+        observations.append(record)
+    if not observations:
+        raise ValueError(f"no observations in {path}")
+    return observations
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("ids", nargs="*", help="Run only cases whose id starts with one of these.")
@@ -222,13 +320,30 @@ def main() -> None:
     parser.add_argument("--label", help="Also write a small results file to evals/results/<label>.json.")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--before-sunday", action="store_true",
-                        help="Strict: a right name counts only if every citation was posted before that Sunday.")
+                        help="Require reviewed evidence by 12 hours before local Sunday midnight.")
+    parser.add_argument("--evidence", type=Path, help="Reviewed observations in JSONL. Implies --before-sunday.")
     args = parser.parse_args()
+    sys.path.insert(0, str(ROOT))
+    from anthropic import Anthropic
+    from dotenv import find_dotenv, load_dotenv
+    from tavily import TavilyClient
+    from demo import budget
+
     load_dotenv(find_dotenv())
 
     cases = [json.loads(line) for line in CASES.read_text().splitlines() if line.strip()]
     cases = [c for c in cases if not args.ids or c["id"].startswith(tuple(args.ids))]
     cases = [c for c in cases if not c["id"].startswith(tuple(args.skip))] if args.skip else cases
+    if args.evidence:
+        args.before_sunday = True
+        try:
+            observations = read_evidence(args.evidence)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        for case in cases:
+            case["evidence"] = observations
+    elif args.before_sunday and not any(c.get("evidence") for c in cases):
+        print("No reviewed evidence supplied. No confirmations can earn strict credit.", file=sys.stderr)
     client, tavily = Anthropic(max_retries=2, timeout=300), TavilyClient()  # a stuck request fails after 5 min
     stamp = time.strftime("%Y%m%d-%H%M%S")
     out_dir = ROOT / "evals" / "runs"
@@ -248,11 +363,13 @@ def main() -> None:
             )
 
     s = summarize(runs)
+    s["before_sunday"] = args.before_sunday
     count = s["outcomes"]
     print(
         f"\nPrecision {pct(s['precision'])} ({s['right_names']} of {s['names_given']} names given were right) · "
         f"Recall {pct(s['recall'])} ({s['right_names']} of {s['known_speakers']} known speakers found) · F1 {s['f1']:.2f}"
     )
+    print(f"  name matches including picks: {s['answer_matches']} of {s['known_speakers']} · unverified: {count['unverified']}")
     print(
         f"  correct {count['correct']} · missed {count['missed']} · after the fact {count['after the fact']} · wrong name {count['wrong name']} · "
         f"made-up church named {count['HALLUCINATION']} · made-up church refused {count['correct, no answer']} · "
